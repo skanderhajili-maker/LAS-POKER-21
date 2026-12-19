@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Poker.acad — Apprendre & Jouer au Texas Hold'em</title>
+    <title>Poker.acad — Learn & Play Texas Hold'em</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -140,6 +140,33 @@
         .btn-blue:hover:not(:disabled) { background-color: var(--blue-hover); }
         .btn-blue:active:not(:disabled) { border-bottom-width: 2px; margin-top: 3px; }
 
+        /* Sélecteur de langue UI */
+        .lang-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            padding: 0.4rem 0.45rem;
+            border-radius: 0.55rem;
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: #bababa;
+            background: transparent;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+        }
+        .lang-btn:hover {
+            color: #ffffff;
+            background: #3b3936;
+        }
+        .lang-btn.active {
+            color: #ffffff;
+            background: rgba(129, 182, 76, 0.22);
+            border-color: var(--green-main);
+            box-shadow: inset 0 -2px 0 var(--green-bevel);
+        }
+
         /* =========================================================
            CARTES À JOUER GÉOMÉTRIQUES PLATES
            ========================================================= */
@@ -158,27 +185,11 @@
             user-select: none;
         }
 
-        .playing-card.card-lg {
-            width: 68px;
-            height: 96px;
-        }
-        @media (min-width: 640px) {
-            .playing-card.card-lg {
-                width: 78px;
-                height: 110px;
-            }
-        }
+        .playing-card.card-lg { width: 68px; height: 96px; }
+        @media (min-width: 640px) { .playing-card.card-lg { width: 78px; height: 110px; } }
 
-        .playing-card.card-md {
-            width: 54px;
-            height: 76px;
-        }
-        @media (min-width: 640px) {
-            .playing-card.card-md {
-                width: 64px;
-                height: 90px;
-            }
-        }
+        .playing-card.card-md { width: 54px; height: 76px; }
+        @media (min-width: 640px) { .playing-card.card-md { width: 64px; height: 90px; } }
 
         .playing-card.card-sm {
             width: 40px;
@@ -204,15 +215,6 @@
             transform: translateY(-6px);
         }
 
-        .card-deal-anim {
-            animation: dealCard 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-
-        @keyframes dealCard {
-            from { opacity: 0; transform: translateY(-18px) scale(0.88); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-
         /* =========================================================
            TAPIS DE POKER (STYLE GÉOMÉTRIQUE PROPRE)
            ========================================================= */
@@ -225,7 +227,6 @@
                 0 12px 28px rgba(0, 0, 0, 0.45);
         }
 
-        /* Barre latérale navigation active */
         .nav-item {
             transition: background-color 0.15s ease, color 0.15s ease;
         }
@@ -235,7 +236,6 @@
             border-left: 4px solid var(--green-main);
         }
 
-        /* Custom Range Slider pour les mises */
         input[type="range"].bet-slider {
             -webkit-appearance: none;
             appearance: none;
@@ -255,18 +255,15 @@
             cursor: pointer;
         }
 
-        /* Scrollbar discrète */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #262421; }
         ::-webkit-scrollbar-thumb { background: #4b4845; border-radius: 3px; }
         ::-webkit-scrollbar-thumb:hover { background: #66625e; }
 
-        /* Pulse doux pour le tour actif */
         .active-turn-ring {
             box-shadow: 0 0 0 3px var(--green-main), 0 0 16px rgba(129, 182, 76, 0.45);
         }
 
-        /* Bulle de dialogue du Bot */
         .speech-bubble {
             position: relative;
             background: #ffffff;
@@ -288,10 +285,8 @@
          BARRE LATÉRALE GAUCHE (LAYOUT CHESS.COM)
          ========================================================= -->
     <aside class="bg-[#262421] lg:w-56 w-full flex lg:flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#1a1917] shrink-0 z-30">
-        <!-- Logo -->
         <div class="flex items-center justify-between lg:flex-col lg:items-stretch p-3 lg:p-4 gap-2 w-full">
             <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchView('academy')">
-                <!-- Icône géométrique plate Pique + Couronne -->
                 <div class="w-9 h-9 rounded-lg bg-[#81b64c] border-b-4 border-[#457524] flex items-center justify-center shrink-0">
                     <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M12 2C9 6.5 4 9.5 4 14a4.5 4.5 0 0 0 7.2 3.6c-.2 1.4-.9 2.7-2.2 3.4h6c-1.3-.7-2-2-2.2-3.4A4.5 4.5 0 0 0 20 14c0-4.5-5-7.5-8-12z"/>
@@ -305,42 +300,73 @@
                 </div>
             </div>
 
+            <!-- Sélecteur de langue compact (mobile) -->
+            <div class="flex lg:hidden items-center gap-1 bg-[#302e2b] p-1 rounded-xl border border-[#3b3936]" role="group" aria-label="Language">
+                <button type="button" data-lang="en" onclick="setLanguage('en')" class="lang-btn active">
+                    <svg class="w-4 h-3 rounded-[2px]" viewBox="0 0 24 16"><rect width="24" height="16" fill="#012169"/><path d="M0 0L24 16M24 0L0 16" stroke="#fff" stroke-width="3"/><path d="M0 0L24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.5"/><path d="M12 0V16M0 8H24" stroke="#fff" stroke-width="5"/><path d="M12 0V16M0 8H24" stroke="#C8102E" stroke-width="3"/></svg>
+                    <span>EN</span>
+                </button>
+                <button type="button" data-lang="fr" onclick="setLanguage('fr')" class="lang-btn">
+                    <svg class="w-4 h-3 rounded-[2px]" viewBox="0 0 24 16"><rect width="8" height="16" fill="#0055A4"/><rect x="8" width="8" height="16" fill="#fff"/><rect x="16" width="8" height="16" fill="#EF4135"/></svg>
+                    <span>FR</span>
+                </button>
+                <button type="button" data-lang="es" onclick="setLanguage('es')" class="lang-btn">
+                    <svg class="w-4 h-3 rounded-[2px]" viewBox="0 0 24 16"><rect width="24" height="16" fill="#AA151B"/><rect y="4" width="24" height="8" fill="#F1BF00"/></svg>
+                    <span>ES</span>
+                </button>
+            </div>
+
             <!-- Navigation principale -->
             <nav class="flex lg:flex-col gap-1 lg:mt-4">
                 <button id="nav-academy" onclick="switchView('academy')" class="nav-item active flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-bold text-[#bababa] hover:bg-[#302e2b] hover:text-white">
                     <svg class="w-5 h-5 shrink-0 text-[#81b64c]" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 14.2L4.5 13.1V17c0 2.2 3.36 4 7.5 4s7.5-1.8 7.5-4v-3.9L12 17.2z"/>
                     </svg>
-                    <span class="hidden sm:inline">Apprendre</span>
+                    <span class="hidden sm:inline" data-i18n="navAcademy">Learn</span>
                 </button>
 
                 <button id="nav-bots" onclick="switchView('bots')" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-bold text-[#bababa] hover:bg-[#302e2b] hover:text-white">
                     <svg class="w-5 h-5 shrink-0 text-[#e58f2a]" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M12 2a2 2 0 0 1 2 2v1h3a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h3V4a2 2 0 0 1 2-2zm-3 9a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm6 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm-5 5v1.5h4V16h-4z"/>
                     </svg>
-                    <span class="hidden sm:inline">Jouer vs Ordi</span>
+                    <span class="hidden sm:inline" data-i18n="navBots">Play vs Bots</span>
                 </button>
 
                 <button id="nav-hands" onclick="switchView('hands')" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-bold text-[#bababa] hover:bg-[#302e2b] hover:text-white">
                     <svg class="w-5 h-5 shrink-0 text-[#3c82f6]" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M4 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm15 3h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9v-2h10V7z"/>
                     </svg>
-                    <span class="hidden sm:inline">Les Mains</span>
+                    <span class="hidden sm:inline" data-i18n="navHands">Hand Rankings</span>
                 </button>
             </nav>
         </div>
 
-        <!-- Bas de barre latérale : Profil, Elo & Son -->
+        <!-- Bas de barre latérale : Langue, Profil, Elo & Son -->
         <div class="hidden lg:flex flex-col gap-3 p-4 border-t border-[#302e2b]">
+            <div class="grid grid-cols-3 gap-1 bg-[#302e2b] p-1 rounded-xl border border-[#3b3936]" role="group" aria-label="Language">
+                <button type="button" data-lang="en" onclick="setLanguage('en')" class="lang-btn active">
+                    <svg class="w-4 h-3 rounded-[2px]" viewBox="0 0 24 16"><rect width="24" height="16" fill="#012169"/><path d="M0 0L24 16M24 0L0 16" stroke="#fff" stroke-width="3"/><path d="M0 0L24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.5"/><path d="M12 0V16M0 8H24" stroke="#fff" stroke-width="5"/><path d="M12 0V16M0 8H24" stroke="#C8102E" stroke-width="3"/></svg>
+                    <span>EN</span>
+                </button>
+                <button type="button" data-lang="fr" onclick="setLanguage('fr')" class="lang-btn">
+                    <svg class="w-4 h-3 rounded-[2px]" viewBox="0 0 24 16"><rect width="8" height="16" fill="#0055A4"/><rect x="8" width="8" height="16" fill="#fff"/><rect x="16" width="8" height="16" fill="#EF4135"/></svg>
+                    <span>FR</span>
+                </button>
+                <button type="button" data-lang="es" onclick="setLanguage('es')" class="lang-btn">
+                    <svg class="w-4 h-3 rounded-[2px]" viewBox="0 0 24 16"><rect width="24" height="16" fill="#AA151B"/><rect y="4" width="24" height="8" fill="#F1BF00"/></svg>
+                    <span>ES</span>
+                </button>
+            </div>
+
             <div class="bg-[#302e2b] rounded-xl p-3 border border-[#3b3936]">
                 <div class="flex items-center justify-between text-xs text-[#bababa] font-semibold mb-1">
-                    <span>Votre Niveau</span>
+                    <span data-i18n="yourLevel">Your Level</span>
                     <span id="sidebar-elo" class="text-[#81b64c] font-extrabold">400 Elo</span>
                 </div>
                 <div class="w-full bg-[#1e1c1a] h-2 rounded-full overflow-hidden">
                     <div id="sidebar-progress-bar" class="bg-[#81b64c] h-full transition-all duration-500" style="width: 15%"></div>
                 </div>
-                <div id="sidebar-lessons-count" class="text-[11px] text-[#8b8987] mt-1.5 font-medium">0/4 leçons terminées</div>
+                <div id="sidebar-lessons-count" class="text-[11px] text-[#8b8987] mt-1.5 font-medium">0/4 lessons completed</div>
             </div>
 
             <button id="btn-sound-toggle" onclick="toggleSound()" class="flex items-center justify-between px-3 py-2 rounded-lg bg-[#302e2b] hover:bg-[#3b3936] text-xs font-bold text-[#bababa]">
@@ -351,7 +377,7 @@
                     <svg id="sound-icon-off" class="w-4 h-4 text-[#ca3431] hidden" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
                     </svg>
-                    Sons du jeu
+                    <span data-i18n="gameSounds">Game Sounds</span>
                 </span>
                 <span id="sound-label" class="text-[#81b64c]">ON</span>
             </button>
@@ -363,48 +389,36 @@
          ========================================================= -->
     <main class="flex-1 flex flex-col min-h-0 overflow-y-auto">
 
-        <!-- =====================================================
-             VUE 1 : ACADÉMIE (APPRENTISSAGE PROGRESSIF)
-             ===================================================== -->
+        <!-- VUE 1 : ACADÉMIE -->
         <section id="view-academy" class="p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto w-full space-y-6">
-            <!-- Bannière d'accueil façon Chess.com -->
             <div class="bg-[#262421] rounded-2xl p-6 border-b-4 border-[#1a1917] flex flex-col md:flex-row items-center justify-between gap-6">
                 <div class="space-y-2 text-center md:text-left">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#35654d] text-[#a7f3d0] text-xs font-extrabold uppercase tracking-wider">
-                        Parcours Guidé Texas Hold'em
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#35654d] text-[#a7f3d0] text-xs font-extrabold uppercase tracking-wider" data-i18n="heroBadge">
+                        Guided Texas Hold'em Path
                     </div>
-                    <h1 class="text-2xl sm:text-3xl font-black text-white leading-tight">
-                        Apprenez le Poker étape par étape
+                    <h1 class="text-2xl sm:text-3xl font-black text-white leading-tight" data-i18n="heroTitle">
+                        Learn Poker step by step
                     </h1>
-                    <p class="text-[#bababa] text-sm sm:text-base max-w-xl">
-                        Maîtrisez les règles, reconnaissez les mains gagnantes en un coup d'œil, puis affrontez nos ordinateurs progressifs avec l'aide du Coach.
+                    <p class="text-[#bababa] text-sm sm:text-base max-w-xl" data-i18n="heroDesc">
+                        Master the rules, spot winning hands at a glance, then face progressive bots with Coach assistance.
                     </p>
                 </div>
                 <div class="flex flex-col sm:flex-row gap-3 shrink-0 w-full md:w-auto">
                     <button onclick="startRecommendedLesson()" class="btn-3d btn-green px-6 py-3.5 text-base w-full sm:w-auto">
                         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                        Continuer le cours
+                        <span data-i18n="continueCourse">Continue course</span>
                     </button>
-                    <button onclick="switchView('bots')" class="btn-3d btn-slate px-5 py-3.5 text-sm w-full sm:w-auto">
-                        Jouer direct
+                    <button onclick="switchView('bots')" class="btn-3d btn-slate px-5 py-3.5 text-sm w-full sm:w-auto" data-i18n="playDirect">
+                        Play now
                     </button>
                 </div>
             </div>
 
-            <!-- Liste des 4 Leçons Progressives -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="lessons-grid">
-                <!-- Rempli dynamiquement par JS -->
-            </div>
-
-            <!-- Zone interactive de la leçon sélectionnée -->
-            <div id="lesson-stage" class="hidden bg-[#262421] rounded-2xl p-5 sm:p-7 border-b-4 border-[#1a1917] space-y-5">
-                <!-- Contenu dynamique de la leçon -->
-            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="lessons-grid"></div>
+            <div id="lesson-stage" class="hidden bg-[#262421] rounded-2xl p-5 sm:p-7 border-b-4 border-[#1a1917] space-y-5"></div>
         </section>
 
-        <!-- =====================================================
-             VUE 2 : JOUER CONTRE LES ORDIS (BOTS PROGRESSIFS)
-             ===================================================== -->
+        <!-- VUE 2 : JOUER CONTRE LES ORDIS -->
         <section id="view-bots" class="hidden p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto w-full space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#262421] p-5 rounded-2xl border-b-4 border-[#1a1917]">
                 <div>
@@ -412,23 +426,21 @@
                         <svg class="w-8 h-8 text-[#e58f2a]" viewBox="0 0 24 24" fill="currentColor">
                             <path d="M12 2a2 2 0 0 1 2 2v1h3a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h3V4a2 2 0 0 1 2-2zm-3 9a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm6 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm-5 5v1.5h4V16h-4z"/>
                         </svg>
-                        Jouer contre les Ordis
+                        <span data-i18n="botsTitle">Play vs Bots</span>
                     </h1>
-                    <p class="text-[#bababa] text-sm mt-1">Choisissez un adversaire adapté à votre niveau ou lancez une table complète à 4 joueurs.</p>
+                    <p class="text-[#bababa] text-sm mt-1" data-i18n="botsDesc">Pick an opponent matching your level or launch a full 4-player table.</p>
                 </div>
 
-                <!-- Mode de jeu : 1v1 ou Table à 4 -->
                 <div class="flex bg-[#1e1c1a] p-1.5 rounded-xl gap-1 shrink-0">
-                    <button id="mode-1v1" onclick="setGameMode('1v1')" class="px-4 py-2 rounded-lg text-xs font-extrabold transition bg-[#81b64c] text-white">
-                        Duel 1 vs 1
+                    <button id="mode-1v1" onclick="setGameMode('1v1')" class="px-4 py-2 rounded-lg text-xs font-extrabold transition bg-[#81b64c] text-white" data-i18n="mode1v1">
+                        1v1 Duel
                     </button>
-                    <button id="mode-4p" onclick="setGameMode('4p')" class="px-4 py-2 rounded-lg text-xs font-extrabold transition text-[#bababa] hover:text-white">
-                        Table à 4 Joueurs
+                    <button id="mode-4p" onclick="setGameMode('4p')" class="px-4 py-2 rounded-lg text-xs font-extrabold transition text-[#bababa] hover:text-white" data-i18n="mode4p">
+                        4-Player Table
                     </button>
                 </div>
             </div>
 
-            <!-- Options rapides (Coach) -->
             <div class="flex flex-wrap items-center justify-between gap-3 bg-[#3b3936] px-4 py-3 rounded-xl">
                 <div class="flex items-center gap-3">
                     <div class="w-8 h-8 rounded-lg bg-[#81b64c] flex items-center justify-center">
@@ -437,8 +449,8 @@
                         </svg>
                     </div>
                     <div>
-                        <div class="text-sm font-bold text-white">Assistance du Coach en direct</div>
-                        <div class="text-xs text-[#bababa]">Affiche la barre de force de votre main et des conseils stratégiques.</div>
+                        <div class="text-sm font-bold text-white" data-i18n="coachPrefTitle">Live Coach Assistance</div>
+                        <div class="text-xs text-[#bababa]" data-i18n="coachPrefDesc">Shows your hand strength bar and strategic tips.</div>
                     </div>
                 </div>
                 <label class="inline-flex items-center cursor-pointer">
@@ -447,65 +459,52 @@
                 </label>
             </div>
 
-            <!-- Grille des Bots -->
-            <div id="bots-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <!-- Rempli dynamiquement -->
-            </div>
+            <div id="bots-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
 
-            <!-- Bouton spécial Table à 4 -->
             <div id="four-player-banner" class="hidden bg-[#262421] border-2 border-[#81b64c] rounded-2xl p-6 text-center space-y-4">
                 <div class="flex justify-center -space-x-3" id="four-player-avatars"></div>
                 <div>
-                    <h2 class="text-xl font-black text-white">Tournoi Table Complète (4 Joueurs)</h2>
-                    <p class="text-sm text-[#bababa] mt-1">Affrontez Léo, Chloé et Marc simultanément. Blinds 10/20, tapis de départ 1 000 jetons.</p>
+                    <h2 class="text-xl font-black text-white" data-i18n="fourPTitle">Full Table Tournament (4 Players)</h2>
+                    <p class="text-sm text-[#bababa] mt-1" data-i18n="fourPDesc">Face Leo, Chloe and Marc at once. Blinds 10/20, starting stack 1,000 chips.</p>
                 </div>
-                <button onclick="startPokerGame('4p', null)" class="btn-3d btn-green px-8 py-3.5 text-base">
-                    Lancer la Table à 4 Joueurs
+                <button onclick="startPokerGame('4p', null)" class="btn-3d btn-green px-8 py-3.5 text-base" data-i18n="launch4P">
+                    Launch 4-Player Table
                 </button>
             </div>
         </section>
 
-        <!-- =====================================================
-             VUE 3 : HIÉRARCHIE DES MAINS (GUIDE COMPLET)
-             ===================================================== -->
+        <!-- VUE 3 : HIÉRARCHIE DES MAINS -->
         <section id="view-hands" class="hidden p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto w-full space-y-5">
             <div class="bg-[#262421] p-5 rounded-2xl border-b-4 border-[#1a1917] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                    <h1 class="text-2xl sm:text-3xl font-black text-white">Classement des Mains</h1>
-                    <p class="text-sm text-[#bababa] mt-1">De la plus forte (1) à la plus faible (10). Au Texas Hold'em, vous combinez vos 2 cartes privées avec les 5 cartes communes pour former la meilleure main de 5 cartes.</p>
+                    <h1 class="text-2xl sm:text-3xl font-black text-white" data-i18n="handsTitle">Hand Rankings</h1>
+                    <p class="text-sm text-[#bababa] mt-1" data-i18n="handsDesc">From strongest (1) to weakest (10). In Texas Hold'em, combine your 2 hole cards with the 5 community cards to make the best 5-card hand.</p>
                 </div>
-                <button onclick="switchView('bots')" class="btn-3d btn-green px-5 py-2.5 text-sm shrink-0">
-                    Mettre en pratique
+                <button onclick="switchView('bots')" class="btn-3d btn-green px-5 py-2.5 text-sm shrink-0" data-i18n="practiceNow">
+                    Practice now
                 </button>
             </div>
 
-            <div id="hand-rankings-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                <!-- Rempli dynamiquement -->
-            </div>
+            <div id="hand-rankings-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
         </section>
 
-        <!-- =====================================================
-             VUE 4 : TABLE DE JEU ACTIVE (LAYOUT CHESS.COM)
-             ===================================================== -->
+        <!-- VUE 4 : TABLE DE JEU ACTIVE -->
         <section id="view-game" class="hidden flex-1 flex flex-col xl:flex-row min-h-0 w-full">
-
-            <!-- ZONE GAUCHE / CENTRE : BARRE D'ÉVALUATION + TABLE DE POKER -->
             <div class="flex-1 flex flex-col p-3 sm:p-5 gap-3 min-w-0 justify-between">
-                <!-- En-tête de partie -->
                 <div class="flex items-center justify-between gap-2 bg-[#262421] px-4 py-2.5 rounded-xl border-b-2 border-[#1a1917]">
                     <div class="flex items-center gap-3">
-                        <button onclick="confirmExitGame()" class="btn-3d btn-slate px-3 py-1.5 text-xs">
-                            ← Quitter
+                        <button onclick="confirmExitGame()" class="btn-3d btn-slate px-3 py-1.5 text-xs" data-i18n="quit">
+                            ← Quit
                         </button>
                         <div>
-                            <div id="game-header-title" class="text-sm font-extrabold text-white">Duel vs Léo</div>
-                            <div id="game-header-meta" class="text-[11px] text-[#8b8987] font-semibold">Blinds 10 / 20 • Manche #1</div>
+                            <div id="game-header-title" class="text-sm font-extrabold text-white">Duel vs Leo</div>
+                            <div id="game-header-meta" class="text-[11px] text-[#8b8987] font-semibold">Blinds 10 / 20 • Hand #1</div>
                         </div>
                     </div>
 
                     <div class="flex items-center gap-2">
-                        <button onclick="openHandsModal()" class="btn-3d btn-slate px-3 py-1.5 text-xs">
-                            Guide Mains
+                        <button onclick="openHandsModal()" class="btn-3d btn-slate px-3 py-1.5 text-xs" data-i18n="handGuide">
+                            Hand Guide
                         </button>
                         <button id="game-coach-btn" onclick="toggleGameCoach()" class="btn-3d btn-green px-3 py-1.5 text-xs">
                             Coach: ON
@@ -513,90 +512,65 @@
                     </div>
                 </div>
 
-                <!-- Corps central : Eval Bar + Tapis -->
                 <div class="flex-1 flex flex-col sm:flex-row items-stretch gap-3 min-h-[420px]">
-                    <!-- Barre d'évaluation style Chess.com (Force de main) -->
-                    <div id="eval-bar-container" class="sm:w-8 w-full h-6 sm:h-auto bg-[#1e1c1a] rounded-xl overflow-hidden flex sm:flex-col-reverse border-2 border-[#262421] relative shrink-0" title="Force estimée de votre main">
+                    <div id="eval-bar-container" class="sm:w-8 w-full h-6 sm:h-auto bg-[#1e1c1a] rounded-xl overflow-hidden flex sm:flex-col-reverse border-2 border-[#262421] relative shrink-0">
                         <div id="eval-bar-fill" class="bg-[#81b64c] transition-all duration-500 sm:w-full h-full" style="height: 50%; width: 50%;"></div>
                         <div id="eval-bar-label" class="absolute inset-0 flex items-center justify-center text-[10px] font-black text-white drop-shadow pointer-events-none">50%</div>
                     </div>
 
-                    <!-- Tapis de Poker -->
                     <div class="flex-1 poker-felt rounded-[2.5rem] sm:rounded-[4rem] p-4 sm:p-6 flex flex-col justify-between relative overflow-hidden">
+                        <div id="opponents-row" class="flex items-start justify-center gap-3 sm:gap-6 flex-wrap z-10"></div>
 
-                        <!-- Rangée du Haut : Adversaires -->
-                        <div id="opponents-row" class="flex items-start justify-center gap-3 sm:gap-6 flex-wrap z-10">
-                            <!-- Rempli dynamiquement -->
-                        </div>
-
-                        <!-- Milieu de table : Pot + Cartes Communes -->
                         <div class="my-4 flex flex-col items-center justify-center gap-3 z-10">
-                            <!-- Badge du Pot -->
                             <div class="flex items-center gap-2 bg-[#1a2e23]/90 border border-[#4a7c59] px-4 py-1.5 rounded-full shadow-lg">
-                                <!-- Icône Jeton Géométrique -->
                                 <svg class="w-5 h-5 text-[#e58f2a]" viewBox="0 0 24 24" fill="currentColor">
                                     <circle cx="12" cy="12" r="10" fill="#e58f2a"/>
                                     <circle cx="12" cy="12" r="6" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="3 2"/>
                                 </svg>
-                                <span class="text-xs font-bold text-[#a7f3d0] uppercase tracking-wider">Pot</span>
+                                <span class="text-xs font-bold text-[#a7f3d0] uppercase tracking-wider" data-i18n="pot">Pot</span>
                                 <span id="table-pot" class="text-base font-black text-white">0</span>
-                                <span id="table-stage-badge" class="ml-1 px-2 py-0.5 rounded bg-[#35654d] text-[10px] font-extrabold text-white uppercase">PRÉ-FLOP</span>
+                                <span id="table-stage-badge" class="ml-1 px-2 py-0.5 rounded bg-[#35654d] text-[10px] font-extrabold text-white uppercase">PRE-FLOP</span>
                             </div>
 
-                            <!-- 5 Emplacements Cartes Communes -->
-                            <div id="community-cards" class="flex items-center justify-center gap-1.5 sm:gap-2.5 min-h-[78px] sm:min-h-[94px]">
-                                <!-- Rempli dynamiquement -->
-                            </div>
+                            <div id="community-cards" class="flex items-center justify-center gap-1.5 sm:gap-2.5 min-h-[78px] sm:min-h-[94px]"></div>
 
-                            <!-- Bannière Résultat de manche (Showdown / Win) -->
                             <div id="round-result-banner" class="hidden bg-[#262421]/95 border-2 border-[#81b64c] rounded-xl px-5 py-3 text-center shadow-2xl max-w-md w-full">
-                                <div id="round-result-title" class="font-display font-black text-lg text-[#81b64c]">Vous remportez le pot !</div>
-                                <div id="round-result-desc" class="text-xs text-[#bababa] mt-0.5 font-medium">Paire d'As</div>
-                                <button id="btn-next-hand" onclick="startNewHand()" class="btn-3d btn-green px-5 py-2 text-xs mt-3">
-                                    Manche suivante →
+                                <div id="round-result-title" class="font-display font-black text-lg text-[#81b64c]">You win the pot!</div>
+                                <div id="round-result-desc" class="text-xs text-[#bababa] mt-0.5 font-medium">Pair of Aces</div>
+                                <button id="btn-next-hand" onclick="startNewHand()" class="btn-3d btn-green px-5 py-2 text-xs mt-3" data-i18n="nextHand">
+                                    Next hand →
                                 </button>
                             </div>
                         </div>
 
-                        <!-- Rangée du Bas : Le Joueur -->
                         <div class="flex flex-col items-center gap-2 z-10">
                             <div id="player-seat-box" class="flex items-center gap-3 sm:gap-5 bg-[#262421]/95 px-4 py-2.5 rounded-2xl border-2 border-[#3b3936] shadow-xl transition-all">
-                                <!-- Cartes du Joueur -->
-                                <div id="player-cards" class="flex items-center gap-1.5 sm:gap-2 -mt-6 sm:-mt-8">
-                                    <!-- Rempli dynamiquement -->
-                                </div>
-
-                                <!-- Infos Joueur -->
+                                <div id="player-cards" class="flex items-center gap-1.5 sm:gap-2 -mt-6 sm:-mt-8"></div>
                                 <div class="flex flex-col min-w-[110px]">
                                     <div class="flex items-center gap-2">
-                                        <span class="font-display font-extrabold text-sm text-white">Vous</span>
+                                        <span id="player-name-label" class="font-display font-extrabold text-sm text-white" data-i18n="you">You</span>
                                         <span id="player-dealer-btn" class="hidden w-5 h-5 rounded-full bg-white text-[#1e1c1a] font-black text-[11px] flex items-center justify-center shadow">D</span>
                                     </div>
                                     <div class="flex items-center gap-1.5 mt-0.5">
                                         <span class="w-3 h-3 rounded-full bg-[#e58f2a] inline-block"></span>
                                         <span id="player-chips" class="font-black text-base text-[#f3a13f]">1000</span>
                                     </div>
-                                    <div id="player-hand-name" class="text-[11px] font-bold text-[#81b64c] mt-0.5 truncate max-w-[160px]">
-                                        En attente...
+                                    <div id="player-hand-name" class="text-[11px] font-bold text-[#81b64c] mt-0.5 truncate max-w-[160px]" data-i18n="waiting">
+                                        Waiting...
                                     </div>
                                 </div>
 
-                                <!-- Mise actuelle du joueur -->
                                 <div id="player-bet-badge" class="hidden flex-col items-center bg-[#302e2b] px-2.5 py-1 rounded-lg border border-[#4b4845]">
-                                    <span class="text-[9px] font-bold text-[#8b8987] uppercase">Mise</span>
+                                    <span class="text-[9px] font-bold text-[#8b8987] uppercase" data-i18n="bet">Bet</span>
                                     <span id="player-current-bet" class="text-xs font-black text-white">0</span>
                                 </div>
                             </div>
                         </div>
-
                     </div>
                 </div>
             </div>
 
-            <!-- PANNEAU DROIT (STYLE CHESS.COM : COACH + HISTORIQUE + BOUTONS D'ACTION) -->
             <aside class="xl:w-88 lg:w-full xl:max-w-[360px] bg-[#262421] border-t xl:border-t-0 xl:border-l border-[#1a1917] flex flex-col justify-between p-4 gap-4 shrink-0">
-
-                <!-- 1. Boîte du Coach -->
                 <div id="coach-panel" class="bg-[#302e2b] rounded-xl p-3.5 border-l-4 border-[#81b64c] space-y-2">
                     <div class="flex items-center gap-2.5">
                         <div class="w-9 h-9 rounded-lg bg-[#81b64c] flex items-center justify-center shrink-0">
@@ -606,123 +580,453 @@
                         </div>
                         <div class="min-w-0">
                             <div class="text-xs font-black text-[#81b64c] uppercase tracking-wider">Coach Poker.acad</div>
-                            <div id="coach-recommendation" class="text-sm font-extrabold text-white truncate">Analysez vos cartes</div>
+                            <div id="coach-recommendation" class="text-sm font-extrabold text-white truncate">Analyze your cards</div>
                         </div>
                     </div>
                     <p id="coach-explanation" class="text-xs text-[#bababa] leading-relaxed">
-                        Observez vos deux cartes privées. Une paire ou deux cartes hautes sont un excellent départ !
+                        Look at your two hole cards. A pair or two high cards is a great start!
                     </p>
                 </div>
 
-                <!-- 2. Historique des coups (comme la liste de coups Chess.com) -->
                 <div class="flex-1 flex flex-col min-h-[120px] max-h-[210px] xl:max-h-none bg-[#1e1c1a] rounded-xl overflow-hidden border border-[#302e2b]">
                     <div class="px-3 py-2 bg-[#262421] border-b border-[#302e2b] text-[11px] font-extrabold text-[#8b8987] uppercase tracking-wider flex justify-between">
-                        <span>Historique de la manche</span>
-                        <span id="log-stage-label" class="text-[#bababa]">Pré-flop</span>
+                        <span data-i18n="handHistory">Hand history</span>
+                        <span id="log-stage-label" class="text-[#bababa]">Pre-flop</span>
                     </div>
-                    <div id="action-log" class="flex-1 overflow-y-auto p-2.5 space-y-1.5 text-xs font-medium">
-                        <!-- Lignes d'historique -->
-                    </div>
+                    <div id="action-log" class="flex-1 overflow-y-auto p-2.5 space-y-1.5 text-xs font-medium"></div>
                 </div>
 
-                <!-- 3. Panneau d'Actions (Boutons 3D Chunky) -->
                 <div id="controls-panel" class="bg-[#302e2b] rounded-xl p-3.5 space-y-3 border border-[#3b3936]">
-                    <!-- Contrôles de relance -->
                     <div id="raise-controls" class="space-y-2">
                         <div class="flex items-center justify-between text-xs font-bold">
-                            <span class="text-[#bababa]">Montant de la relance</span>
+                            <span class="text-[#bababa]" data-i18n="raiseAmount">Raise amount</span>
                             <span id="raise-amount-display" class="text-[#f3a13f] font-black text-sm">40</span>
                         </div>
                         <input type="range" id="raise-slider" class="bet-slider w-full" min="40" max="1000" step="10" value="40" oninput="updateRaiseDisplay(this.value)">
                         <div class="grid grid-cols-4 gap-1.5">
-                            <button onclick="setQuickBet('min')" class="py-1 rounded bg-[#262421] hover:bg-[#3b3936] text-[11px] font-bold text-[#bababa]">Min</button>
-                            <button onclick="setQuickBet('half')" class="py-1 rounded bg-[#262421] hover:bg-[#3b3936] text-[11px] font-bold text-[#bababa]">½ Pot</button>
-                            <button onclick="setQuickBet('pot')" class="py-1 rounded bg-[#262421] hover:bg-[#3b3936] text-[11px] font-bold text-[#bababa]">Pot</button>
-                            <button onclick="setQuickBet('allin')" class="py-1 rounded bg-[#262421] hover:bg-[#3b3936] text-[11px] font-bold text-[#f3a13f]">Tapis</button>
+                            <button onclick="setQuickBet('min')" class="py-1 rounded bg-[#262421] hover:bg-[#3b3936] text-[11px] font-bold text-[#bababa]" data-i18n="min">Min</button>
+                            <button onclick="setQuickBet('half')" class="py-1 rounded bg-[#262421] hover:bg-[#3b3936] text-[11px] font-bold text-[#bababa]" data-i18n="halfPot">½ Pot</button>
+                            <button onclick="setQuickBet('pot')" class="py-1 rounded bg-[#262421] hover:bg-[#3b3936] text-[11px] font-bold text-[#bababa]" data-i18n="pot">Pot</button>
+                            <button onclick="setQuickBet('allin')" class="py-1 rounded bg-[#262421] hover:bg-[#3b3936] text-[11px] font-bold text-[#f3a13f]" data-i18n="allIn">All-in</button>
                         </div>
                     </div>
 
-                    <!-- 3 Gros Boutons 3D -->
                     <div class="grid grid-cols-3 gap-2">
                         <button id="btn-fold" onclick="humanAction('fold')" class="btn-3d btn-red py-3 text-xs sm:text-sm flex-col gap-0.5">
-                            <span>Coucher</span>
+                            <span data-i18n="fold">Fold</span>
                             <span class="text-[10px] font-semibold opacity-80">Fold</span>
                         </button>
                         <button id="btn-call" onclick="humanAction('call')" class="btn-3d btn-green py-3 text-xs sm:text-sm flex-col gap-0.5">
-                            <span id="btn-call-label">Parole</span>
+                            <span id="btn-call-label">Check</span>
                             <span id="btn-call-sub" class="text-[10px] font-semibold opacity-85">Check</span>
                         </button>
                         <button id="btn-raise" onclick="humanAction('raise')" class="btn-3d btn-orange py-3 text-xs sm:text-sm flex-col gap-0.5">
-                            <span id="btn-raise-label">Relancer</span>
+                            <span id="btn-raise-label">Raise</span>
                             <span id="btn-raise-sub" class="text-[10px] font-semibold opacity-85">40</span>
                         </button>
                     </div>
                 </div>
-
             </aside>
         </section>
-
     </main>
 
-    <!-- =========================================================
-         MODALE : GUIDE RAPIDE DES MAINS (ACCESSIBLE EN JEU)
-         ========================================================= -->
+    <!-- MODALES -->
     <div id="hands-modal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4">
         <div class="bg-[#262421] rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col border-2 border-[#3b3936] shadow-2xl overflow-hidden">
             <div class="px-5 py-4 bg-[#1e1c1a] flex items-center justify-between border-b border-[#302e2b]">
-                <h2 class="font-display font-black text-lg text-white">Mémo : Classement des Mains</h2>
+                <h2 class="font-display font-black text-lg text-white" data-i18n="modalHandsTitle">Cheat Sheet: Hand Rankings</h2>
                 <button onclick="closeHandsModal()" class="w-8 h-8 rounded-lg bg-[#302e2b] hover:bg-[#46433f] text-white font-bold flex items-center justify-center">✕</button>
             </div>
-            <div id="hands-modal-body" class="p-4 overflow-y-auto space-y-2.5">
-                <!-- Rempli dynamiquement -->
-            </div>
+            <div id="hands-modal-body" class="p-4 overflow-y-auto space-y-2.5"></div>
         </div>
     </div>
 
-    <!-- =========================================================
-         MODALE : FIN DE PARTIE (VICTOIRE / DÉFAITE)
-         ========================================================= -->
     <div id="gameover-modal" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
         <div class="bg-[#262421] rounded-2xl max-w-md w-full p-6 text-center border-2 border-[#3b3936] shadow-2xl space-y-4">
-            <div id="gameover-icon" class="w-16 h-16 mx-auto rounded-2xl bg-[#81b64c] flex items-center justify-center">
-                <!-- SVG Trophy -->
-            </div>
-            <h2 id="gameover-title" class="font-display font-black text-2xl text-white">Victoire !</h2>
-            <p id="gameover-desc" class="text-sm text-[#bababa]">Vous avez remporté tous les jetons de la table !</p>
-            <div id="gameover-elo-badge" class="inline-block px-4 py-1.5 rounded-full bg-[#302e2b] text-[#81b64c] font-black text-sm">
-                +50 Elo
-            </div>
+            <div id="gameover-icon" class="w-16 h-16 mx-auto rounded-2xl bg-[#81b64c] flex items-center justify-center"></div>
+            <h2 id="gameover-title" class="font-display font-black text-2xl text-white">Victory!</h2>
+            <p id="gameover-desc" class="text-sm text-[#bababa]">You won all the chips at the table!</p>
+            <div id="gameover-elo-badge" class="inline-block px-4 py-1.5 rounded-full bg-[#302e2b] text-[#81b64c] font-black text-sm">+50 Elo</div>
             <div class="flex gap-3 pt-2">
-                <button onclick="closeGameOverModal(); switchView('bots');" class="btn-3d btn-slate flex-1 py-3 text-sm">
-                    Menu Ordis
-                </button>
-                <button onclick="rematchGame()" class="btn-3d btn-green flex-1 py-3 text-sm">
-                    Rejouer
-                </button>
+                <button onclick="closeGameOverModal(); switchView('bots');" class="btn-3d btn-slate flex-1 py-3 text-sm" data-i18n="botsMenu">Bots Menu</button>
+                <button onclick="rematchGame()" class="btn-3d btn-green flex-1 py-3 text-sm" data-i18n="rematch">Rematch</button>
             </div>
         </div>
     </div>
 
-    <!-- =========================================================
-         MODALE : CONFIRMATION QUITTER (REMPLACE CONFIRM())
-         ========================================================= -->
     <div id="exit-modal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4">
         <div class="bg-[#262421] rounded-2xl max-w-sm w-full p-6 text-center border-2 border-[#3b3936] shadow-2xl space-y-4">
-            <h3 class="font-display font-black text-lg text-white">Quitter la table ?</h3>
-            <p class="text-sm text-[#bababa]">La partie en cours ne sera pas sauvegardée.</p>
+            <h3 class="font-display font-black text-lg text-white" data-i18n="exitTitle">Leave the table?</h3>
+            <p class="text-sm text-[#bababa]" data-i18n="exitDesc">Current match progress will not be saved.</p>
             <div class="flex gap-3">
-                <button onclick="closeExitModal()" class="btn-3d btn-slate flex-1 py-2.5 text-sm">Continuer</button>
-                <button onclick="forceExitGame()" class="btn-3d btn-red flex-1 py-2.5 text-sm">Quitter</button>
+                <button onclick="closeExitModal()" class="btn-3d btn-slate flex-1 py-2.5 text-sm" data-i18n="stay">Stay</button>
+                <button onclick="forceExitGame()" class="btn-3d btn-red flex-1 py-2.5 text-sm" data-i18n="leave">Leave</button>
             </div>
         </div>
     </div>
 
-    <!-- =========================================================
-         LOGIQUE COMPLÈTE DU JEU (SONS, ÉVALUATEUR, LEÇONS, IA)
-         ========================================================= -->
     <script>
         /* =========================================================
-           1. SYSTÈME AUDIO (WEB AUDIO API — SONS TACTILES)
+           0. I18N (EN PAR DÉFAUT, FR, ES)
+           ========================================================= */
+        const LANG_STORAGE_KEY = 'poker_acad_lang_v1';
+        let currentLang = 'en';
+
+        const TRANSLATIONS = {
+            en: {
+                pageTitle: "Poker.acad — Learn & Play Texas Hold'em",
+                navAcademy: 'Learn',
+                navBots: 'Play vs Bots',
+                navHands: 'Hand Rankings',
+                yourLevel: 'Your Level',
+                lessonsDone: (n, t) => `${n}/${t} lessons completed`,
+                gameSounds: 'Game Sounds',
+                on: 'ON',
+                off: 'OFF',
+                heroBadge: "Guided Texas Hold'em Path",
+                heroTitle: 'Learn Poker step by step',
+                heroDesc: 'Master the rules, spot winning hands at a glance, then face progressive bots with Coach assistance.',
+                continueCourse: 'Continue course',
+                playDirect: 'Play now',
+                botsTitle: 'Play vs Bots',
+                botsDesc: 'Pick an opponent matching your level or launch a full 4-player table.',
+                mode1v1: '1v1 Duel',
+                mode4p: '4-Player Table',
+                coachPrefTitle: 'Live Coach Assistance',
+                coachPrefDesc: 'Shows your hand strength bar and strategic tips.',
+                fourPTitle: 'Full Table Tournament (4 Players)',
+                fourPDesc: 'Face Leo, Chloe and Marc at once. Blinds 10/20, starting stack 1,000 chips.',
+                launch4P: 'Launch 4-Player Table',
+                handsTitle: 'Hand Rankings',
+                handsDesc: "From strongest (1) to weakest (10). In Texas Hold'em, combine your 2 hole cards with the 5 community cards to make the best 5-card hand.",
+                practiceNow: 'Practice now',
+                quit: '← Quit',
+                handGuide: 'Hand Guide',
+                coachOn: 'Coach: ON',
+                coachOff: 'Coach: OFF',
+                pot: 'Pot',
+                nextHand: 'Next hand →',
+                seeFinalResult: 'See final result →',
+                you: 'You',
+                waiting: 'Waiting...',
+                folded: 'Folded',
+                bet: 'Bet',
+                handHistory: 'Hand history',
+                raiseAmount: 'Raise amount',
+                min: 'Min',
+                halfPot: '½ Pot',
+                allIn: 'All-in',
+                fold: 'Fold',
+                check: 'Check',
+                call: 'Call',
+                raise: 'Raise',
+                betAction: 'Bet',
+                modalHandsTitle: 'Cheat Sheet: Hand Rankings',
+                botsMenu: 'Bots Menu',
+                rematch: 'Rematch',
+                exitTitle: 'Leave the table?',
+                exitDesc: 'Current match progress will not be saved.',
+                stay: 'Stay',
+                leave: 'Leave',
+                duelVs: (name) => `Duel vs ${name}`,
+                fullTable: 'Full Table (4 Players)',
+                blindsHand: (sb, bb, h) => `Blinds ${sb} / ${bb} • Hand #${h}`,
+                lessonOf: (id, t) => `Lesson ${id} of ${t}`,
+                completed: 'Completed',
+                beaten: '★ Defeated!',
+                notBeaten: 'Not beaten',
+                challenge: 'Challenge',
+                smallBlind: 'Small Blind',
+                bigBlind: 'Big Blind',
+                stages: { preflop: 'PRE-FLOP', flop: 'FLOP', turn: 'TURN', river: 'RIVER', showdown: 'SHOWDOWN' },
+                ranks: { 2:'2', 3:'3', 4:'4', 5:'5', 6:'6', 7:'7', 8:'8', 9:'9', 10:'10', 11:'Jack', 12:'Queen', 13:'King', 14:'Ace' },
+                handNames: {
+                    none: 'No cards',
+                    royal: 'Royal Flush',
+                    straightFlush: (r) => `Straight Flush (${r} high)`,
+                    fourOfAKind: (r) => `Four of a Kind (${r}s)`,
+                    fullHouse: (r1, r2) => `Full House (${r1}s full of ${r2}s)`,
+                    flush: (r) => `Flush (${r} high)`,
+                    straight: (r) => `Straight (${r} high)`,
+                    threeOfAKind: (r) => `Three of a Kind (${r}s)`,
+                    twoPair: (r1, r2) => `Two Pair (${r1}s & ${r2}s)`,
+                    pair: (r) => `Pair of ${r}s`,
+                    highCard: (r) => `High Card (${r})`,
+                    suited: 'Suited'
+                },
+                coach: {
+                    analyzeTitle: 'Analyze your cards',
+                    analyzeDesc: 'Look at your two hole cards. A pair or two high cards is a great start!',
+                    foldedTitle: 'You folded',
+                    foldedDesc: 'Watch how the bots play the rest of the hand to spot their tendencies.',
+                    strongTitle: 'Tip: Raise (Strong hand!)',
+                    strongDesc: (h) => `You have a strong hand (${h}). Build the pot by raising to get value.`,
+                    midCheckTitle: 'Tip: Check or Small Bet',
+                    midCallTitle: 'Tip: Call',
+                    midDesc: (h, free) => `Decent hand (${h}). ${free ? 'Take a free card or bet lightly.' : 'The price is reasonable to see the next card.'}`,
+                    weakCheckTitle: 'Tip: Check (Free)',
+                    weakFoldTitle: 'Tip: Caution / Fold',
+                    weakDesc: (h, free) => `Weak hand for now (${h}). ${free ? 'Check for free to improve.' : 'No need to risk many chips without a draw.'}`
+                },
+                gameover: {
+                    winTitle: 'Table Victory!',
+                    winDesc: 'Great play! You won all opposing chips.',
+                    eloGain: (g, total) => `+${g} Elo (Total: ${total})`,
+                    loseTitle: 'Out of chips!',
+                    loseDesc: "Don't give up: every loss is a lesson in poker.",
+                    loseTip: 'Tip: Keep Coach ON to analyze your spots'
+                }
+            },
+            fr: {
+                pageTitle: "Poker.acad — Apprendre & Jouer au Texas Hold'em",
+                navAcademy: 'Apprendre',
+                navBots: 'Jouer vs Ordi',
+                navHands: 'Les Mains',
+                yourLevel: 'Votre Niveau',
+                lessonsDone: (n, t) => `${n}/${t} leçons terminées`,
+                gameSounds: 'Sons du jeu',
+                on: 'ON',
+                off: 'OFF',
+                heroBadge: "Parcours Guidé Texas Hold'em",
+                heroTitle: 'Apprenez le Poker étape par étape',
+                heroDesc: "Maîtrisez les règles, reconnaissez les mains gagnantes en un coup d'œil, puis affrontez nos ordinateurs progressifs avec l'aide du Coach.",
+                continueCourse: 'Continuer le cours',
+                playDirect: 'Jouer direct',
+                botsTitle: 'Jouer contre les Ordis',
+                botsDesc: 'Choisissez un adversaire adapté à votre niveau ou lancez une table complète à 4 joueurs.',
+                mode1v1: 'Duel 1 vs 1',
+                mode4p: 'Table à 4 Joueurs',
+                coachPrefTitle: 'Assistance du Coach en direct',
+                coachPrefDesc: 'Affiche la barre de force de votre main et des conseils stratégiques.',
+                fourPTitle: 'Tournoi Table Complète (4 Joueurs)',
+                fourPDesc: 'Affrontez Léo, Chloé et Marc simultanément. Blinds 10/20, tapis de départ 1 000 jetons.',
+                launch4P: 'Lancer la Table à 4 Joueurs',
+                handsTitle: 'Classement des Mains',
+                handsDesc: "De la plus forte (1) à la plus faible (10). Au Texas Hold'em, vous combinez vos 2 cartes privées avec les 5 cartes communes pour former la meilleure main de 5 cartes.",
+                practiceNow: 'Mettre en pratique',
+                quit: '← Quitter',
+                handGuide: 'Guide Mains',
+                coachOn: 'Coach: ON',
+                coachOff: 'Coach: OFF',
+                pot: 'Pot',
+                nextHand: 'Manche suivante →',
+                seeFinalResult: 'Voir le résultat final →',
+                you: 'Vous',
+                waiting: 'En attente...',
+                folded: 'Couché',
+                bet: 'Mise',
+                handHistory: 'Historique de la manche',
+                raiseAmount: 'Montant de la relance',
+                min: 'Min',
+                halfPot: '½ Pot',
+                allIn: 'Tapis',
+                fold: 'Coucher',
+                check: 'Parole',
+                call: 'Suivre',
+                raise: 'Relancer',
+                betAction: 'Miser',
+                modalHandsTitle: 'Mémo : Classement des Mains',
+                botsMenu: 'Menu Ordis',
+                rematch: 'Rejouer',
+                exitTitle: 'Quitter la table ?',
+                exitDesc: 'La partie en cours ne sera pas sauvegardée.',
+                stay: 'Continuer',
+                leave: 'Quitter',
+                duelVs: (name) => `Duel vs ${name}`,
+                fullTable: 'Table Complète (4 Joueurs)',
+                blindsHand: (sb, bb, h) => `Blinds ${sb} / ${bb} • Manche #${h}`,
+                lessonOf: (id, t) => `Leçon ${id} sur ${t}`,
+                completed: 'Terminé',
+                beaten: '★ Vaincu !',
+                notBeaten: 'Non battu',
+                challenge: 'Affronter',
+                smallBlind: 'Petite Blind',
+                bigBlind: 'Grosse Blind',
+                stages: { preflop: 'PRÉ-FLOP', flop: 'FLOP', turn: 'TURN', river: 'RIVER', showdown: 'ABATTAGE' },
+                ranks: { 2:'2', 3:'3', 4:'4', 5:'5', 6:'6', 7:'7', 8:'8', 9:'9', 10:'10', 11:'Valet', 12:'Dame', 13:'Roi', 14:'As' },
+                handNames: {
+                    none: 'Aucune carte',
+                    royal: 'Quinte Flush Royale',
+                    straightFlush: (r) => `Quinte Flush (hauteur ${r})`,
+                    fourOfAKind: (r) => `Carré de ${r}`,
+                    fullHouse: (r1, r2) => `Full aux ${r1} par les ${r2}`,
+                    flush: (r) => `Couleur (hauteur ${r})`,
+                    straight: (r) => `Quinte (hauteur ${r})`,
+                    threeOfAKind: (r) => `Brelan de ${r}`,
+                    twoPair: (r1, r2) => `Double Paire (${r1} & ${r2})`,
+                    pair: (r) => `Paire de ${r}`,
+                    highCard: (r) => `Carte Haute (${r})`,
+                    suited: 'Assorties'
+                },
+                coach: {
+                    analyzeTitle: 'Analysez vos cartes',
+                    analyzeDesc: 'Observez vos deux cartes privées. Une paire ou deux cartes hautes sont un excellent départ !',
+                    foldedTitle: 'Vous êtes couché',
+                    foldedDesc: 'Observez la façon dont les ordinateurs jouent cette fin de manche pour repérer leurs habitudes.',
+                    strongTitle: 'Conseil : Relancer (Main forte !)',
+                    strongDesc: (h) => `Vous avez une très bonne main (${h}). Faites grossir le pot en relançant pour rentabiliser vos cartes.`,
+                    midCheckTitle: 'Conseil : Parole ou Petite Mise',
+                    midCallTitle: 'Conseil : Suivre (Call)',
+                    midDesc: (h, free) => `Main correcte (${h}). ${free ? 'Profitez de la carte gratuite ou misez légèrement.' : 'La mise reste raisonnable pour voir la suite.'}`,
+                    weakCheckTitle: 'Conseil : Parole (Gratuit)',
+                    weakFoldTitle: 'Conseil : Prudence / Se coucher',
+                    weakDesc: (h, free) => `Votre main est faible pour l'instant (${h}). ${free ? 'Faites parole gratuitement pour espérer toucher au tour suivant.' : 'Inutile de risquer beaucoup de jetons sans combinaison.'}`
+                },
+                gameover: {
+                    winTitle: 'Victoire de la Table !',
+                    winDesc: 'Excellent jeu ! Vous avez remporté tous les jetons adverses.',
+                    eloGain: (g, total) => `+${g} Elo (Total : ${total})`,
+                    loseTitle: 'Tapis épuisé !',
+                    loseDesc: 'Ne vous découragez pas : chaque défaite permet de progresser.',
+                    loseTip: 'Astuce : Activez le Coach pour analyser vos coups'
+                }
+            },
+            es: {
+                pageTitle: "Poker.acad — Aprende y Juega Texas Hold'em",
+                navAcademy: 'Aprender',
+                navBots: 'Jugar vs Bots',
+                navHands: 'Manos',
+                yourLevel: 'Tu Nivel',
+                lessonsDone: (n, t) => `${n}/${t} lecciones completadas`,
+                gameSounds: 'Sonidos',
+                on: 'ON',
+                off: 'OFF',
+                heroBadge: 'Ruta Guiada de Texas Hold\'em',
+                heroTitle: 'Aprende Póker paso a paso',
+                heroDesc: 'Domina las reglas, reconoce las manos ganadoras de un vistazo y enfrenta bots progresivos con el Coach.',
+                continueCourse: 'Continuar curso',
+                playDirect: 'Jugar ya',
+                botsTitle: 'Jugar vs Bots',
+                botsDesc: 'Elige un rival a tu nivel o lanza una mesa completa de 4 jugadores.',
+                mode1v1: 'Duelo 1 vs 1',
+                mode4p: 'Mesa de 4 Jugadores',
+                coachPrefTitle: 'Asistencia del Coach en vivo',
+                coachPrefDesc: 'Muestra la barra de fuerza de tu mano y consejos estratégicos.',
+                fourPTitle: 'Torneo de Mesa Completa (4 Jugadores)',
+                fourPDesc: 'Enfrenta a Leo, Chloe y Marc a la vez. Ciegas 10/20, stack inicial 1,000 fichas.',
+                launch4P: 'Iniciar Mesa de 4 Jugadores',
+                handsTitle: 'Ranking de Manos',
+                handsDesc: "De la más fuerte (1) a la más débil (10). En Texas Hold'em combina tus 2 cartas privadas con las 5 comunitarias para formar la mejor mano de 5 cartas.",
+                practiceNow: 'Practicar ahora',
+                quit: '← Salir',
+                handGuide: 'Guía Manos',
+                coachOn: 'Coach: ON',
+                coachOff: 'Coach: OFF',
+                pot: 'Bote',
+                nextHand: 'Siguiente mano →',
+                seeFinalResult: 'Ver resultado final →',
+                you: 'Tú',
+                waiting: 'Esperando...',
+                folded: 'Retirado',
+                bet: 'Apuesta',
+                handHistory: 'Historial de la mano',
+                raiseAmount: 'Monto de subida',
+                min: 'Mín',
+                halfPot: '½ Bote',
+                allIn: 'Todo',
+                fold: 'Retirarse',
+                check: 'Pasar',
+                call: 'Igualar',
+                raise: 'Subir',
+                betAction: 'Apostar',
+                modalHandsTitle: 'Guía Rápida: Ranking de Manos',
+                botsMenu: 'Menú Bots',
+                rematch: 'Revancha',
+                exitTitle: '¿Salir de la mesa?',
+                exitDesc: 'El progreso de la partida actual no se guardará.',
+                stay: 'Quedarse',
+                leave: 'Salir',
+                duelVs: (name) => `Duelo vs ${name}`,
+                fullTable: 'Mesa Completa (4 Jugadores)',
+                blindsHand: (sb, bb, h) => `Ciegas ${sb} / ${bb} • Mano #${h}`,
+                lessonOf: (id, t) => `Lección ${id} de ${t}`,
+                completed: 'Completada',
+                beaten: '★ ¡Vencido!',
+                notBeaten: 'Sin vencer',
+                challenge: 'Retar',
+                smallBlind: 'Ciega Pequeña',
+                bigBlind: 'Ciega Grande',
+                stages: { preflop: 'PRE-FLOP', flop: 'FLOP', turn: 'TURN', river: 'RIVER', showdown: 'SHOWDOWN' },
+                ranks: { 2:'2', 3:'3', 4:'4', 5:'5', 6:'6', 7:'7', 8:'8', 9:'9', 10:'10', 11:'Jota', 12:'Reina', 13:'Rey', 14:'As' },
+                handNames: {
+                    none: 'Sin cartas',
+                    royal: 'Escalera Real',
+                    straightFlush: (r) => `Escalera de Color (${r} alta)`,
+                    fourOfAKind: (r) => `Póker de ${r}`,
+                    fullHouse: (r1, r2) => `Full de ${r1} con ${r2}`,
+                    flush: (r) => `Color (${r} alta)`,
+                    straight: (r) => `Escalera (${r} alta)`,
+                    threeOfAKind: (r) => `Trío de ${r}`,
+                    twoPair: (r1, r2) => `Doble Pareja (${r1} y ${r2})`,
+                    pair: (r) => `Pareja de ${r}`,
+                    highCard: (r) => `Carta Alta (${r})`,
+                    suited: 'Del mismo palo'
+                },
+                coach: {
+                    analyzeTitle: 'Analiza tus cartas',
+                    analyzeDesc: 'Mira tus dos cartas privadas. ¡Una pareja o dos cartas altas son un gran inicio!',
+                    foldedTitle: 'Te retiraste',
+                    foldedDesc: 'Observa cómo juegan los bots el resto de la mano para detectar sus hábitos.',
+                    strongTitle: 'Consejo: Subir (¡Mano fuerte!)',
+                    strongDesc: (h) => `Tienes una mano muy fuerte (${h}). Haz crecer el bote subiendo para sacar valor.`,
+                    midCheckTitle: 'Consejo: Pasar o Apuesta Pequeña',
+                    midCallTitle: 'Consejo: Igualar (Call)',
+                    midDesc: (h, free) => `Mano decente (${h}). ${free ? 'Aprovecha la carta gratis o apuesta poco.' : 'El coste es razonable para ver la siguiente carta.'}`,
+                    weakCheckTitle: 'Consejo: Pasar (Gratis)',
+                    weakFoldTitle: 'Consejo: Precaución / Retirarse',
+                    weakDesc: (h, free) => `Mano débil por ahora (${h}). ${free ? 'Pasa gratis para intentar mejorar.' : 'No hace falta arriesgar muchas fichas sin proyecto.'}`
+                },
+                gameover: {
+                    winTitle: '¡Victoria en la Mesa!',
+                    winDesc: '¡Excelente juego! Ganaste todas las fichas rivales.',
+                    eloGain: (g, total) => `+${g} Elo (Total: ${total})`,
+                    loseTitle: '¡Sin fichas!',
+                    loseDesc: 'No te rindas: cada derrota enseña algo en el póker.',
+                    loseTip: 'Consejo: Mantén el Coach ON para analizar tus jugadas'
+                }
+            }
+        };
+
+        function t() {
+            return TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+        }
+
+        function setLanguage(lang) {
+            currentLang = TRANSLATIONS[lang] ? lang : 'en';
+            try { localStorage.setItem(LANG_STORAGE_KEY, currentLang); } catch (e) {}
+            document.documentElement.lang = currentLang;
+            document.title = t().pageTitle;
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === currentLang);
+            });
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (typeof t()[key] === 'string') el.textContent = t()[key];
+            });
+
+            updateSidebarStats();
+            updateSoundLabel();
+            renderHandRankings();
+            renderLessons();
+            if (activeLessonId) openLesson(activeLessonId, true);
+            renderBotsGrid();
+
+            if (game) {
+                document.getElementById('game-header-title').textContent =
+                    game.mode === '1v1' ? t().duelVs(game.players[1].name) : t().fullTable;
+                document.getElementById('game-header-meta').textContent =
+                    t().blindsHand(SMALL_BLIND, BIG_BLIND, game.handNumber);
+                updateCoachVisibilityUI();
+                updateCoachAdvice();
+                renderGameTable();
+            }
+            playSound('click');
+        }
+
+        /* =========================================================
+           1. SYSTÈME AUDIO
            ========================================================= */
         let soundEnabled = true;
         let audioCtx = null;
@@ -754,40 +1058,35 @@
                     osc.frequency.exponentialRampToValueAtTime(240, now + 0.05);
                     gain.gain.setValueAtTime(0.12, now);
                     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
-                    osc.start(now);
-                    osc.stop(now + 0.05);
+                    osc.start(now); osc.stop(now + 0.05);
                 } else if (type === 'card') {
                     osc.type = 'sine';
                     osc.frequency.setValueAtTime(340, now);
                     osc.frequency.exponentialRampToValueAtTime(160, now + 0.06);
                     gain.gain.setValueAtTime(0.1, now);
                     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
-                    osc.start(now);
-                    osc.stop(now + 0.06);
+                    osc.start(now); osc.stop(now + 0.06);
                 } else if (type === 'chip') {
                     osc.type = 'sine';
                     osc.frequency.setValueAtTime(1250, now);
                     osc.frequency.exponentialRampToValueAtTime(1800, now + 0.045);
                     gain.gain.setValueAtTime(0.11, now);
                     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
-                    osc.start(now);
-                    osc.stop(now + 0.07);
+                    osc.start(now); osc.stop(now + 0.07);
                 } else if (type === 'check') {
                     osc.type = 'triangle';
                     osc.frequency.setValueAtTime(200, now);
                     osc.frequency.exponentialRampToValueAtTime(90, now + 0.07);
                     gain.gain.setValueAtTime(0.18, now);
                     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
-                    osc.start(now);
-                    osc.stop(now + 0.07);
+                    osc.start(now); osc.stop(now + 0.07);
                 } else if (type === 'fold') {
                     osc.type = 'sawtooth';
                     osc.frequency.setValueAtTime(220, now);
                     osc.frequency.exponentialRampToValueAtTime(110, now + 0.12);
                     gain.gain.setValueAtTime(0.06, now);
                     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
-                    osc.start(now);
-                    osc.stop(now + 0.12);
+                    osc.start(now); osc.stop(now + 0.12);
                 } else if (type === 'win') {
                     [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
                         const o = audioCtx.createOscillator();
@@ -796,44 +1095,38 @@
                         o.frequency.setValueAtTime(freq, now + i * 0.08);
                         g.gain.setValueAtTime(0.12, now + i * 0.08);
                         g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.25);
-                        o.connect(g);
-                        g.connect(audioCtx.destination);
-                        o.start(now + i * 0.08);
-                        o.stop(now + i * 0.08 + 0.25);
+                        o.connect(g); g.connect(audioCtx.destination);
+                        o.start(now + i * 0.08); o.stop(now + i * 0.08 + 0.25);
                     });
                 }
-            } catch (e) {
-                // Ignore audio errors silently
-            }
+            } catch (e) {}
+        }
+
+        function updateSoundLabel() {
+            const label = document.getElementById('sound-label');
+            label.textContent = soundEnabled ? t().on : t().off;
+            label.className = soundEnabled ? 'text-[#81b64c]' : 'text-[#ca3431]';
         }
 
         function toggleSound() {
             soundEnabled = !soundEnabled;
             document.getElementById('sound-icon-on').classList.toggle('hidden', !soundEnabled);
             document.getElementById('sound-icon-off').classList.toggle('hidden', soundEnabled);
-            const label = document.getElementById('sound-label');
-            label.textContent = soundEnabled ? 'ON' : 'OFF';
-            label.className = soundEnabled ? 'text-[#81b64c]' : 'text-[#ca3431]';
+            updateSoundLabel();
             if (soundEnabled) playSound('click');
         }
 
         /* =========================================================
-           2. DONNÉES DE PROGRESSION & SAUVEGARDE LOCALE
+           2. PROGRESSION & SAUVEGARDE
            ========================================================= */
-        let userProgress = {
-            elo: 400,
-            completedLessons: [],
-            defeatedBots: [],
-            coachEnabled: true
-        };
+        let userProgress = { elo: 400, completedLessons: [], defeatedBots: [], coachEnabled: true };
 
         function loadProgress() {
             try {
+                const savedLang = localStorage.getItem(LANG_STORAGE_KEY);
+                if (savedLang && TRANSLATIONS[savedLang]) currentLang = savedLang;
                 const raw = localStorage.getItem('poker_acad_progress_v1');
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    userProgress = { ...userProgress, ...parsed };
-                }
+                if (raw) userProgress = { ...userProgress, ...JSON.parse(raw) };
             } catch (e) {}
             updateSidebarStats();
             const togglePref = document.getElementById('toggle-coach-pref');
@@ -841,44 +1134,31 @@
         }
 
         function saveProgress() {
-            try {
-                localStorage.setItem('poker_acad_progress_v1', JSON.stringify(userProgress));
-            } catch (e) {}
+            try { localStorage.setItem('poker_acad_progress_v1', JSON.stringify(userProgress)); } catch (e) {}
             updateSidebarStats();
         }
 
         function updateSidebarStats() {
             document.getElementById('sidebar-elo').textContent = `${userProgress.elo} Elo`;
             const count = userProgress.completedLessons.length;
-            document.getElementById('sidebar-lessons-count').textContent = `${count}/4 leçons terminées`;
-            const pct = Math.min(100, Math.round(((count * 15) + (userProgress.defeatedBots.length * 10)) + 10));
+            document.getElementById('sidebar-lessons-count').textContent = t().lessonsDone(count, 4);
+            const pct = Math.min(100, Math.round((count * 15) + (userProgress.defeatedBots.length * 10) + 10));
             document.getElementById('sidebar-progress-bar').style.width = `${pct}%`;
         }
 
         /* =========================================================
-           3. RENDU GÉOMÉTRIQUE DES CARTES & AVATARS SVG
+           3. CARTES
            ========================================================= */
         const SUITS = {
-            s: { symbol: '♠', color: '#1e1c1a', name: 'Pique' },
-            h: { symbol: '♥', color: '#d92d20', name: 'Cœur' },
-            d: { symbol: '♦', color: '#d92d20', name: 'Carreau' },
-            c: { symbol: '♣', color: '#1e1c1a', name: 'Trèfle' }
+            s: { symbol: '♠', color: '#1e1c1a' },
+            h: { symbol: '♥', color: '#d92d20' },
+            d: { symbol: '♦', color: '#d92d20' },
+            c: { symbol: '♣', color: '#1e1c1a' }
         };
+        const RANK_LABELS = { 2:'2',3:'3',4:'4',5:'5',6:'6',7:'7',8:'8',9:'9',10:'10',11:'J',12:'Q',13:'K',14:'A' };
 
-        const RANK_LABELS = {
-            2: '2', 3: '3', 4: '4', 5: '5', 6: '6', 7: '7', 8: '8',
-            9: '9', 10: '10', 11: 'V', 12: 'D', 13: 'R', 14: 'A'
-        };
-
-        const RANK_NAMES_FR = {
-            2: '2', 3: '3', 4: '4', 5: '5', 6: '6', 7: '7', 8: '8',
-            9: '9', 10: '10', 11: 'Valet', 12: 'Dame', 13: 'Roi', 14: 'As'
-        };
-
-        function renderCardHTML(card, size = 'md', highlight = false, animate = false) {
-            if (!card) {
-                return `<div class="playing-card card-${size} card-back ${animate ? 'card-deal-anim' : ''}"></div>`;
-            }
+        function renderCardHTML(card, size = 'md', highlight = false) {
+            if (!card) return `<div class="playing-card card-${size} card-back"></div>`;
             const suitInfo = SUITS[card.suit];
             const label = RANK_LABELS[card.rank];
             const sizeClasses = size === 'sm'
@@ -888,16 +1168,13 @@
                     : { top: 'text-xs sm:text-sm leading-none', mid: 'text-xl sm:text-2xl leading-none' };
 
             return `
-                <div class="playing-card card-${size} ${highlight ? 'card-highlight' : ''} ${animate ? 'card-deal-anim' : ''}" style="color: ${suitInfo.color}">
+                <div class="playing-card card-${size} ${highlight ? 'card-highlight' : ''}" style="color: ${suitInfo.color}">
                     <div class="flex flex-col items-start font-display font-black ${sizeClasses.top}">
                         <span>${label}</span>
                         <span class="text-[0.8em]">${suitInfo.symbol}</span>
                     </div>
                     <div class="self-center ${sizeClasses.mid} my-auto">${suitInfo.symbol}</div>
-                    ${size !== 'sm' ? `
-                    <div class="flex flex-col items-end font-display font-black ${sizeClasses.top} rotate-180">
-                        <span>${label}</span>
-                    </div>` : ''}
+                    ${size !== 'sm' ? `<div class="flex flex-col items-end font-display font-black ${sizeClasses.top} rotate-180"><span>${label}</span></div>` : ''}
                 </div>
             `;
         }
@@ -907,16 +1184,13 @@
         }
 
         /* =========================================================
-           4. MOTEUR D'ÉVALUATION TEXAS HOLD'EM (7 CARTES -> TOP 5)
+           4. ÉVALUATEUR TEXAS HOLD'EM
            ========================================================= */
         function createDeck() {
             const deck = [];
             for (const suit of ['s', 'h', 'd', 'c']) {
-                for (let rank = 2; rank <= 14; rank++) {
-                    deck.push({ rank, suit, id: `${rank}${suit}` });
-                }
+                for (let rank = 2; rank <= 14; rank++) deck.push({ rank, suit, id: `${rank}${suit}` });
             }
-            // Fisher-Yates shuffle
             for (let i = deck.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
                 [deck[i], deck[j]] = [deck[j], deck[i]];
@@ -925,110 +1199,65 @@
         }
 
         function evaluate5Cards(cards) {
+            const hn = t().handNames;
+            const rk = t().ranks;
             const ranks = cards.map(c => c.rank).sort((a, b) => b - a);
             const isFlush = cards.every(c => c.suit === cards[0].suit);
 
-            // Détection de Quinte (y compris A-5-4-3-2)
             let isStraight = false;
             let straightHigh = 0;
             const uniqueRanks = [...new Set(ranks)];
             if (uniqueRanks.length === 5) {
-                if (ranks[0] - ranks[4] === 4) {
-                    isStraight = true;
-                    straightHigh = ranks[0];
-                } else if (ranks[0] === 14 && ranks[1] === 5 && ranks[2] === 4 && ranks[3] === 3 && ranks[4] === 2) {
-                    isStraight = true;
-                    straightHigh = 5;
+                if (ranks[0] - ranks[4] === 4) { isStraight = true; straightHigh = ranks[0]; }
+                else if (ranks[0] === 14 && ranks[1] === 5 && ranks[2] === 4 && ranks[3] === 3 && ranks[4] === 2) {
+                    isStraight = true; straightHigh = 5;
                 }
             }
 
-            // Fréquences des rangs
             const counts = {};
             for (const r of ranks) counts[r] = (counts[r] || 0) + 1;
             const groups = Object.entries(counts)
                 .map(([r, c]) => ({ rank: Number(r), count: c }))
                 .sort((a, b) => b.count - a.count || b.rank - a.rank);
 
-            let category = 0;
-            let tiebreakers = [];
-            let nameFr = '';
+            let category = 0, tiebreakers = [], name = '';
 
-            if (isFlush && isStraight && straightHigh === 14) {
-                category = 9;
-                tiebreakers = [14];
-                nameFr = 'Quinte Flush Royale';
-            } else if (isFlush && isStraight) {
-                category = 8;
-                tiebreakers = [straightHigh];
-                nameFr = `Quinte Flush (hauteur ${RANK_NAMES_FR[straightHigh]})`;
-            } else if (groups[0].count === 4) {
-                category = 7;
-                tiebreakers = [groups[0].rank, groups[1].rank];
-                nameFr = `Carré de ${RANK_NAMES_FR[groups[0].rank]}`;
-            } else if (groups[0].count === 3 && groups[1].count === 2) {
-                category = 6;
-                tiebreakers = [groups[0].rank, groups[1].rank];
-                nameFr = `Full aux ${RANK_NAMES_FR[groups[0].rank]} par les ${RANK_NAMES_FR[groups[1].rank]}`;
-            } else if (isFlush) {
-                category = 5;
-                tiebreakers = ranks;
-                nameFr = `Couleur (hauteur ${RANK_NAMES_FR[ranks[0]]})`;
-            } else if (isStraight) {
-                category = 4;
-                tiebreakers = [straightHigh];
-                nameFr = `Quinte (hauteur ${RANK_NAMES_FR[straightHigh]})`;
-            } else if (groups[0].count === 3) {
-                category = 3;
-                tiebreakers = [groups[0].rank, groups[1].rank, groups[2].rank];
-                nameFr = `Brelan de ${RANK_NAMES_FR[groups[0].rank]}`;
-            } else if (groups[0].count === 2 && groups[1].count === 2) {
-                category = 2;
-                tiebreakers = [groups[0].rank, groups[1].rank, groups[2].rank];
-                nameFr = `Double Paire (${RANK_NAMES_FR[groups[0].rank]} & ${RANK_NAMES_FR[groups[1].rank]})`;
-            } else if (groups[0].count === 2) {
-                category = 1;
-                tiebreakers = [groups[0].rank, groups[1].rank, groups[2].rank, groups[3].rank];
-                nameFr = `Paire de ${RANK_NAMES_FR[groups[0].rank]}`;
-            } else {
-                category = 0;
-                tiebreakers = ranks;
-                nameFr = `Carte Haute (${RANK_NAMES_FR[ranks[0]]})`;
-            }
+            if (isFlush && isStraight && straightHigh === 14) { category = 9; tiebreakers = [14]; name = hn.royal; }
+            else if (isFlush && isStraight) { category = 8; tiebreakers = [straightHigh]; name = hn.straightFlush(rk[straightHigh]); }
+            else if (groups[0].count === 4) { category = 7; tiebreakers = [groups[0].rank, groups[1].rank]; name = hn.fourOfAKind(rk[groups[0].rank]); }
+            else if (groups[0].count === 3 && groups[1].count === 2) { category = 6; tiebreakers = [groups[0].rank, groups[1].rank]; name = hn.fullHouse(rk[groups[0].rank], rk[groups[1].rank]); }
+            else if (isFlush) { category = 5; tiebreakers = ranks; name = hn.flush(rk[ranks[0]]); }
+            else if (isStraight) { category = 4; tiebreakers = [straightHigh]; name = hn.straight(rk[straightHigh]); }
+            else if (groups[0].count === 3) { category = 3; tiebreakers = [groups[0].rank, groups[1].rank, groups[2].rank]; name = hn.threeOfAKind(rk[groups[0].rank]); }
+            else if (groups[0].count === 2 && groups[1].count === 2) { category = 2; tiebreakers = [groups[0].rank, groups[1].rank, groups[2].rank]; name = hn.twoPair(rk[groups[0].rank], rk[groups[1].rank]); }
+            else if (groups[0].count === 2) { category = 1; tiebreakers = [groups[0].rank, groups[1].rank, groups[2].rank, groups[3].rank]; name = hn.pair(rk[groups[0].rank]); }
+            else { category = 0; tiebreakers = ranks; name = hn.highCard(rk[ranks[0]]); }
 
-            // Score unique en base 15
             let score = category * Math.pow(15, 5);
-            for (let i = 0; i < 5; i++) {
-                score += (tiebreakers[i] || 0) * Math.pow(15, 4 - i);
-            }
+            for (let i = 0; i < 5; i++) score += (tiebreakers[i] || 0) * Math.pow(15, 4 - i);
 
-            return { category, score, nameFr, bestCards: cards };
+            return { category, score, nameFr: name, bestCards: cards };
         }
 
         function evaluateBestHand(cards) {
-            if (!cards || cards.length === 0) {
-                return { category: -1, score: 0, nameFr: 'Aucune carte', bestCards: [] };
-            }
-            // Pré-flop (2 cartes seulement)
+            const hn = t().handNames;
+            const rk = t().ranks;
+            if (!cards || cards.length === 0) return { category: -1, score: 0, nameFr: hn.none, bestCards: [] };
+
             if (cards.length < 5) {
                 const sorted = [...cards].sort((a, b) => b.rank - a.rank);
                 if (sorted.length === 2 && sorted[0].rank === sorted[1].rank) {
-                    return {
-                        category: 1,
-                        score: 100000 + sorted[0].rank,
-                        nameFr: `Paire de ${RANK_NAMES_FR[sorted[0].rank]}`,
-                        bestCards: sorted
-                    };
+                    return { category: 1, score: 100000 + sorted[0].rank, nameFr: hn.pair(rk[sorted[0].rank]), bestCards: sorted };
                 }
                 const suited = sorted.length === 2 && sorted[0].suit === sorted[1].suit;
                 return {
                     category: 0,
                     score: sorted[0].rank * 15 + (sorted[1]?.rank || 0),
-                    nameFr: `Carte Haute ${RANK_NAMES_FR[sorted[0].rank]}${suited ? ' (Assorties)' : ''}`,
+                    nameFr: `${hn.highCard(rk[sorted[0].rank])}${suited ? ` (${hn.suited})` : ''}`,
                     bestCards: sorted
                 };
             }
 
-            // Générer toutes les combinaisons de 5 cartes parmi N (max 21 pour 7 cartes)
             let best = null;
             const n = cards.length;
             for (let a = 0; a < n - 4; a++) {
@@ -1037,9 +1266,7 @@
                         for (let d = c + 1; d < n - 1; d++) {
                             for (let e = d + 1; e < n; e++) {
                                 const res = evaluate5Cards([cards[a], cards[b], cards[c], cards[d], cards[e]]);
-                                if (!best || res.score > best.score) {
-                                    best = res;
-                                }
+                                if (!best || res.score > best.score) best = res;
                             }
                         }
                     }
@@ -1048,263 +1275,96 @@
             return best;
         }
 
-        // Estimation de la force de la main (0 à 100) pour la barre d'évaluation & l'IA
         function estimateHandStrength(holeCards, communityCards) {
             if (!holeCards || holeCards.length < 2) return 50;
             const [c1, c2] = [...holeCards].sort((a, b) => b.rank - a.rank);
-
-            // Pré-flop : formule Chen simplifiée
             if (!communityCards || communityCards.length === 0) {
-                let pts = 0;
-                if (c1.rank === c2.rank) {
-                    pts = 55 + (c1.rank - 2) * 3.5; // Paire de 2 (~55) à Paire d'As (~97)
-                } else {
-                    pts = (c1.rank + c2.rank) * 2.1;
-                    if (c1.suit === c2.suit) pts += 7;
-                    const gap = c1.rank - c2.rank;
-                    if (gap === 1) pts += 6;
-                    else if (gap === 2) pts += 3;
-                    if (c1.rank === 14 && c2.rank >= 10) pts += 12;
-                }
+                let pts = c1.rank === c2.rank ? 55 + (c1.rank - 2) * 3.5 : (c1.rank + c2.rank) * 2.1;
+                if (c1.rank !== c2.rank && c1.suit === c2.suit) pts += 7;
+                const gap = c1.rank - c2.rank;
+                if (gap === 1) pts += 6; else if (gap === 2) pts += 3;
+                if (c1.rank === 14 && c2.rank >= 10) pts += 12;
                 return Math.max(15, Math.min(96, Math.round(pts)));
             }
-
-            // Post-flop : basé sur la catégorie + tirages
             const evalRes = evaluateBestHand([...holeCards, ...communityCards]);
             const baseByCat = [24, 52, 72, 82, 88, 91, 95, 98, 99, 100];
             let strength = baseByCat[evalRes.category] || 25;
-
-            // Ajustement si paire haute vs paire basse
             if (evalRes.category === 1) {
                 const boardMax = Math.max(...communityCards.map(c => c.rank));
                 if (c1.rank >= boardMax || c2.rank >= boardMax) strength += 10;
             }
-
-            // Bonus tirage couleur (4 cartes de même couleur au flop/turn)
             if (communityCards.length < 5 && evalRes.category < 5) {
                 const all = [...holeCards, ...communityCards];
                 const suitCounts = {};
                 all.forEach(c => suitCounts[c.suit] = (suitCounts[c.suit] || 0) + 1);
-                if (Object.values(suitCounts).some(v => v === 4)) {
-                    strength = Math.max(strength, 58);
-                }
+                if (Object.values(suitCounts).some(v => v === 4)) strength = Math.max(strength, 58);
             }
-
             return Math.max(12, Math.min(99, Math.round(strength)));
         }
 
         /* =========================================================
-           5. DONNÉES : HIÉRARCHIE DES 10 MAINS
+           5. HIÉRARCHIE DES MAINS (TRADUITE)
            ========================================================= */
-        const HAND_RANKINGS = [
-            {
-                rank: 1,
-                name: 'Quinte Flush Royale',
-                desc: '10, Valet, Dame, Roi et As de la même couleur. La main imbattable !',
-                cards: [{rank:10,suit:'s'},{rank:11,suit:'s'},{rank:12,suit:'s'},{rank:13,suit:'s'},{rank:14,suit:'s'}]
-            },
-            {
-                rank: 2,
-                name: 'Quinte Flush',
-                desc: 'Cinq cartes qui se suivent et de la même couleur.',
-                cards: [{rank:5,suit:'h'},{rank:6,suit:'h'},{rank:7,suit:'h'},{rank:8,suit:'h'},{rank:9,suit:'h'}]
-            },
-            {
-                rank: 3,
-                name: 'Carré',
-                desc: 'Quatre cartes de même valeur (ex : quatre Rois).',
-                cards: [{rank:13,suit:'s'},{rank:13,suit:'h'},{rank:13,suit:'d'},{rank:13,suit:'c'},{rank:7,suit:'s'}]
-            },
-            {
-                rank: 4,
-                name: 'Full (Full House)',
-                desc: 'Un Brelan (3 identiques) combiné à une Paire (2 identiques).',
-                cards: [{rank:12,suit:'s'},{rank:12,suit:'h'},{rank:12,suit:'d'},{rank:9,suit:'c'},{rank:9,suit:'s'}]
-            },
-            {
-                rank: 5,
-                name: 'Couleur (Flush)',
-                desc: 'Cinq cartes de la même famille (Pique, Cœur, Carreau ou Trèfle), dans n\'importe quel ordre.',
-                cards: [{rank:2,suit:'d'},{rank:6,suit:'d'},{rank:9,suit:'d'},{rank:11,suit:'d'},{rank:14,suit:'d'}]
-            },
-            {
-                rank: 6,
-                name: 'Quinte (Suite)',
-                desc: 'Cinq cartes qui se suivent, de couleurs différentes.',
-                cards: [{rank:6,suit:'s'},{rank:7,suit:'h'},{rank:8,suit:'c'},{rank:9,suit:'d'},{rank:10,suit:'s'}]
-            },
-            {
-                rank: 7,
-                name: 'Brelan',
-                desc: 'Trois cartes de même valeur.',
-                cards: [{rank:8,suit:'s'},{rank:8,suit:'h'},{rank:8,suit:'d'},{rank:13,suit:'c'},{rank:4,suit:'s'}]
-            },
-            {
-                rank: 8,
-                name: 'Double Paire',
-                desc: 'Deux paires différentes (ex : deux Valets et deux 5).',
-                cards: [{rank:11,suit:'s'},{rank:11,suit:'d'},{rank:5,suit:'h'},{rank:5,suit:'c'},{rank:14,suit:'s'}]
-            },
-            {
-                rank: 9,
-                name: 'Paire',
-                desc: 'Deux cartes de même valeur. La main la plus courante pour gagner un pot !',
-                cards: [{rank:14,suit:'s'},{rank:14,suit:'h'},{rank:10,suit:'c'},{rank:7,suit:'d'},{rank:3,suit:'s'}]
-            },
-            {
-                rank: 10,
-                name: 'Carte Haute',
-                desc: 'Si personne n\'a de combinaison, la carte la plus forte l\'emporte.',
-                cards: [{rank:14,suit:'c'},{rank:12,suit:'d'},{rank:8,suit:'s'},{rank:5,suit:'h'},{rank:2,suit:'c'}]
-            }
+        const HAND_RANKINGS_DATA = [
+            { rank: 1, en: ['Royal Flush', '10, Jack, Queen, King and Ace of the same suit. Unbeatable!'], fr: ['Quinte Flush Royale', '10, Valet, Dame, Roi et As de la même couleur. La main imbattable !'], es: ['Escalera Real', '10, Jota, Reina, Rey y As del mismo palo. ¡Imbatible!'], cards: [{rank:10,suit:'s'},{rank:11,suit:'s'},{rank:12,suit:'s'},{rank:13,suit:'s'},{rank:14,suit:'s'}] },
+            { rank: 2, en: ['Straight Flush', 'Five consecutive cards of the same suit.'], fr: ['Quinte Flush', 'Cinq cartes qui se suivent et de la même couleur.'], es: ['Escalera de Color', 'Cinco cartas consecutivas del mismo palo.'], cards: [{rank:5,suit:'h'},{rank:6,suit:'h'},{rank:7,suit:'h'},{rank:8,suit:'h'},{rank:9,suit:'h'}] },
+            { rank: 3, en: ['Four of a Kind', 'Four cards of the same rank (e.g. four Kings).'], fr: ['Carré', 'Quatre cartes de même valeur (ex : quatre Rois).'], es: ['Póker', 'Cuatro cartas del mismo valor (ej.: cuatro Reyes).'], cards: [{rank:13,suit:'s'},{rank:13,suit:'h'},{rank:13,suit:'d'},{rank:13,suit:'c'},{rank:7,suit:'s'}] },
+            { rank: 4, en: ['Full House', 'Three of a kind plus a pair.'], fr: ['Full (Full House)', 'Un Brelan combiné à une Paire.'], es: ['Full', 'Un trío más una pareja.'], cards: [{rank:12,suit:'s'},{rank:12,suit:'h'},{rank:12,suit:'d'},{rank:9,suit:'c'},{rank:9,suit:'s'}] },
+            { rank: 5, en: ['Flush', 'Five cards of the same suit in any order.'], fr: ['Couleur (Flush)', 'Cinq cartes de la même famille, dans n\'importe quel ordre.'], es: ['Color', 'Cinco cartas del mismo palo en cualquier orden.'], cards: [{rank:2,suit:'d'},{rank:6,suit:'d'},{rank:9,suit:'d'},{rank:11,suit:'d'},{rank:14,suit:'d'}] },
+            { rank: 6, en: ['Straight', 'Five consecutive cards of mixed suits.'], fr: ['Quinte (Suite)', 'Cinq cartes qui se suivent, de couleurs différentes.'], es: ['Escalera', 'Cinco cartas consecutivas de distintos palos.'], cards: [{rank:6,suit:'s'},{rank:7,suit:'h'},{rank:8,suit:'c'},{rank:9,suit:'d'},{rank:10,suit:'s'}] },
+            { rank: 7, en: ['Three of a Kind', 'Three cards of the same rank.'], fr: ['Brelan', 'Trois cartes de même valeur.'], es: ['Trío', 'Tres cartas del mismo valor.'], cards: [{rank:8,suit:'s'},{rank:8,suit:'h'},{rank:8,suit:'d'},{rank:13,suit:'c'},{rank:4,suit:'s'}] },
+            { rank: 8, en: ['Two Pair', 'Two different pairs.'], fr: ['Double Paire', 'Deux paires différentes.'], es: ['Doble Pareja', 'Dos parejas distintas.'], cards: [{rank:11,suit:'s'},{rank:11,suit:'d'},{rank:5,suit:'h'},{rank:5,suit:'c'},{rank:14,suit:'s'}] },
+            { rank: 9, en: ['Pair', 'Two cards of the same rank.'], fr: ['Paire', 'Deux cartes de même valeur.'], es: ['Pareja', 'Dos cartas del mismo valor.'], cards: [{rank:14,suit:'s'},{rank:14,suit:'h'},{rank:10,suit:'c'},{rank:7,suit:'d'},{rank:3,suit:'s'}] },
+            { rank: 10, en: ['High Card', 'Highest card wins when no combination is made.'], fr: ['Carte Haute', 'Si personne n\'a de combinaison, la carte la plus forte l\'emporte.'], es: ['Carta Alta', 'Gana la carta más alta si no hay combinación.'], cards: [{rank:14,suit:'c'},{rank:12,suit:'d'},{rank:8,suit:'s'},{rank:5,suit:'h'},{rank:2,suit:'c'}] }
         ];
 
         function renderHandRankings() {
-            const html = HAND_RANKINGS.map(h => `
-                <div class="bg-[#262421] rounded-xl p-4 border border-[#3b3936] flex flex-col justify-between gap-3">
-                    <div class="flex items-start justify-between gap-2">
+            const html = HAND_RANKINGS_DATA.map(h => {
+                const [name, desc] = h[currentLang] || h.en;
+                return `
+                    <div class="bg-[#262421] rounded-xl p-4 border border-[#3b3936] flex flex-col justify-between gap-3">
                         <div>
                             <span class="inline-block px-2 py-0.5 rounded bg-[#302e2b] text-[#81b64c] text-xs font-black mr-1.5">#${h.rank}</span>
-                            <span class="font-display font-extrabold text-base text-white">${h.name}</span>
-                            <p class="text-xs text-[#bababa] mt-1">${h.desc}</p>
+                            <span class="font-display font-extrabold text-base text-white">${name}</span>
+                            <p class="text-xs text-[#bababa] mt-1">${desc}</p>
                         </div>
+                        <div class="flex items-center gap-1.5 flex-wrap">${h.cards.map(c => renderCardHTML(c, 'sm')).join('')}</div>
                     </div>
-                    <div class="flex items-center gap-1.5 flex-wrap">
-                        ${h.cards.map(c => renderCardHTML(c, 'sm')).join('')}
-                    </div>
-                </div>
-            `).join('');
+                `;
+            }).join('');
             document.getElementById('hand-rankings-list').innerHTML = html;
             document.getElementById('hands-modal-body').innerHTML = html;
         }
 
         /* =========================================================
-           6. DONNÉES : LES 4 LEÇONS INTERACTIVES DE L'ACADÉMIE
+           6. LEÇONS (TRADUITES)
            ========================================================= */
-        const LESSONS = [
-            {
-                id: 1,
-                title: '1. Les Bases du Texas Hold\'em',
-                subtitle: 'Objectif, cartes privées, cartes communes et Blinds.',
-                badge: 'Débutant',
-                iconColor: '#81b64c',
-                content: `
-                    <div class="space-y-4">
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                            <div class="bg-[#302e2b] p-4 rounded-xl border border-[#3b3936]">
-                                <div class="text-[#81b64c] font-black text-sm mb-1">2 Cartes Privées</div>
-                                <p class="text-xs text-[#bababa]">Chaque joueur reçoit 2 cartes faces cachées que lui seul peut voir.</p>
-                            </div>
-                            <div class="bg-[#302e2b] p-4 rounded-xl border border-[#3b3936]">
-                                <div class="text-[#e58f2a] font-black text-sm mb-1">5 Cartes Communes</div>
-                                <p class="text-xs text-[#bababa]">Révélées au centre de la table en 3 étapes : le Flop (3), le Turn (1) et la River (1).</p>
-                            </div>
-                            <div class="bg-[#302e2b] p-4 rounded-xl border border-[#3b3936]">
-                                <div class="text-[#3c82f6] font-black text-sm mb-1">Le Bouton & Blinds</div>
-                                <p class="text-xs text-[#bababa]">Avant chaque manche, deux joueurs posent des mises obligatoires (Petite et Grosse Blind) pour créer le pot.</p>
-                            </div>
-                        </div>
-                        <div class="bg-[#1e1c1a] p-4 rounded-xl border border-[#3b3936]">
-                            <div class="text-xs font-extrabold text-[#81b64c] uppercase mb-2">Mini-Quiz de validation</div>
-                            <p class="text-sm font-bold text-white mb-3">Combien de cartes utilise-t-on au final pour former la meilleure main au Texas Hold'em ?</p>
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                                <button onclick="answerLessonQuiz(1, false, this)" class="btn-3d btn-slate py-2.5 text-xs">Uniquement mes 2 cartes</button>
-                                <button onclick="answerLessonQuiz(1, true, this)" class="btn-3d btn-slate py-2.5 text-xs">Les 5 meilleures sur 7</button>
-                                <button onclick="answerLessonQuiz(1, false, this)" class="btn-3d btn-slate py-2.5 text-xs">Toutes les 7 cartes</button>
-                            </div>
-                            <div id="quiz-feedback-1" class="text-xs font-bold mt-3 hidden"></div>
-                        </div>
-                    </div>
-                `
-            },
-            {
-                id: 2,
-                title: '2. Reconnaître la Main Gagnante',
-                subtitle: 'Apprenez à comparer les combinaisons (Paire, Suite, Couleur...).',
-                badge: 'Essentiel',
-                iconColor: '#3c82f6',
-                content: `
-                    <div class="space-y-4">
-                        <p class="text-sm text-[#bababa]">La règle d'or : plus une combinaison est rare, plus elle est forte. Par exemple, une <strong class="text-white">Couleur</strong> bat une <strong class="text-white">Quinte (Suite)</strong>, et un <strong class="text-white">Brelan</strong> bat une <strong class="text-white">Double Paire</strong>.</p>
-                        <div class="bg-[#1e1c1a] p-4 rounded-xl border border-[#3b3936] space-y-4">
-                            <div class="text-xs font-extrabold text-[#3c82f6] uppercase">Défi Pratique : Quelle main gagne ?</div>
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <div class="bg-[#262421] p-3.5 rounded-xl border border-[#3b3936] flex flex-col items-center gap-3">
-                                    <div class="text-xs font-extrabold text-white">Main A : Double Paire (Rois & 9)</div>
-                                    <div class="flex gap-1">${[{rank:13,suit:'s'},{rank:13,suit:'h'},{rank:9,suit:'d'},{rank:9,suit:'c'},{rank:4,suit:'s'}].map(c => renderCardHTML(c, 'sm')).join('')}</div>
-                                    <button onclick="answerLessonQuiz(2, false, this)" class="btn-3d btn-slate w-full py-2 text-xs">Choisir Main A</button>
-                                </div>
-                                <div class="bg-[#262421] p-3.5 rounded-xl border border-[#3b3936] flex flex-col items-center gap-3">
-                                    <div class="text-xs font-extrabold text-white">Main B : Brelan de 5</div>
-                                    <div class="flex gap-1">${[{rank:5,suit:'s'},{rank:5,suit:'h'},{rank:5,suit:'d'},{rank:10,suit:'c'},{rank:2,suit:'s'}].map(c => renderCardHTML(c, 'sm')).join('')}</div>
-                                    <button onclick="answerLessonQuiz(2, true, this)" class="btn-3d btn-slate w-full py-2 text-xs">Choisir Main B</button>
-                                </div>
-                            </div>
-                            <div id="quiz-feedback-2" class="text-xs font-bold hidden"></div>
-                        </div>
-                    </div>
-                `
-            },
-            {
-                id: 3,
-                title: '3. Les 4 Actions : Check, Call, Raise, Fold',
-                subtitle: 'Savoir quand miser, suivre ou abandonner une mauvaise main.',
-                badge: 'Stratégie',
-                iconColor: '#e58f2a',
-                content: `
-                    <div class="space-y-4">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div class="bg-[#302e2b] p-3.5 rounded-xl border-l-4 border-[#81b64c]">
-                                <div class="font-extrabold text-sm text-white">Parole (Check) / Suivre (Call)</div>
-                                <p class="text-xs text-[#bababa] mt-1"><strong>Parole</strong> si personne n'a misé (gratuit). <strong>Suivre</strong> pour égaler la mise adverse et rester dans la manche.</p>
-                            </div>
-                            <div class="bg-[#302e2b] p-3.5 rounded-xl border-l-4 border-[#e58f2a]">
-                                <div class="font-extrabold text-sm text-white">Relancer (Raise)</div>
-                                <p class="text-xs text-[#bababa] mt-1">Augmenter la mise pour faire grossir le pot avec une bonne main… ou pour bluffer !</p>
-                            </div>
-                            <div class="bg-[#302e2b] p-3.5 rounded-xl border-l-4 border-[#ca3431] sm:col-span-2">
-                                <div class="font-extrabold text-sm text-white">Se Coucher (Fold)</div>
-                                <p class="text-xs text-[#bababa] mt-1">Abandonner ses cartes pour ne pas perdre plus de jetons. Un bon joueur se couche souvent avec des cartes faibles !</p>
-                            </div>
-                        </div>
-                        <div class="bg-[#1e1c1a] p-4 rounded-xl border border-[#3b3936]">
-                            <div class="text-xs font-extrabold text-[#e58f2a] uppercase mb-2">Mise en situation</div>
-                            <p class="text-sm font-bold text-white mb-3">Vous avez 2♠ et 7♦ (la pire main de départ). L'adversaire relance fortement. Quelle est la meilleure décision ?</p>
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                                <button onclick="answerLessonQuiz(3, true, this)" class="btn-3d btn-red py-2.5 text-xs">Se coucher (Fold)</button>
-                                <button onclick="answerLessonQuiz(3, false, this)" class="btn-3d btn-green py-2.5 text-xs">Suivre (Call)</button>
-                                <button onclick="answerLessonQuiz(3, false, this)" class="btn-3d btn-orange py-2.5 text-xs">Tapis (All-in)</button>
-                            </div>
-                            <div id="quiz-feedback-3" class="text-xs font-bold mt-3 hidden"></div>
-                        </div>
-                    </div>
-                `
-            },
-            {
-                id: 4,
-                title: '4. Premier Match Guidé avec le Coach',
-                subtitle: 'Affrontez Léo (400 Elo) avec les conseils en direct activés.',
-                badge: 'Pratique',
-                iconColor: '#81b64c',
-                content: `
-                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-[#1e1c1a] p-5 rounded-xl border border-[#81b64c]/40">
-                        <div class="space-y-1.5">
-                            <div class="text-base font-black text-white">Prêt pour votre première vraie table ?</div>
-                            <p class="text-xs text-[#bababa] max-w-md">Le Coach Poker.acad analysera chaque étape (Pré-flop, Flop, Turn, River) et la barre verte à gauche vous indiquera la force de votre main en temps réel.</p>
-                        </div>
-                        <button onclick="completeLesson(4); userProgress.coachEnabled = true; saveProgress(); startPokerGame('1v1', 'leo');" class="btn-3d btn-green px-6 py-3.5 text-sm shrink-0">
-                            Lancer le Match Guidé →
-                        </button>
-                    </div>
-                `
-            }
-        ];
+        const LESSONS_DATA = {
+            en: [
+                { id: 1, title: "1. Texas Hold'em Basics", subtitle: 'Goal, hole cards, community cards and Blinds.', badge: 'Beginner', iconColor: '#81b64c', q: 'How many cards make up your final hand in Texas Hold\'em?', opts: ['Only your 2 cards', 'Best 5 out of 7', 'All 7 cards'], ans: 1 },
+                { id: 2, title: '2. Reading Winning Hands', subtitle: 'Compare pairs, straights, flushes and trips.', badge: 'Essential', iconColor: '#3c82f6', q: 'Challenge: Which hand wins?', opts: ['Hand A: Two Pair', 'Hand B: Three of a Kind'], ans: 1 },
+                { id: 3, title: '3. Check, Call, Raise & Fold', subtitle: 'Know when to bet, call or fold weak hands.', badge: 'Strategy', iconColor: '#e58f2a', q: 'You hold 7♠ 2♦ and face a big raise. Best play?', opts: ['Fold', 'Call', 'All-in'], ans: 0 },
+                { id: 4, title: '4. Guided Match with Coach', subtitle: 'Play Leo (400 Elo) with live advice enabled.', badge: 'Practice', iconColor: '#81b64c', cta: 'Launch Guided Match →' }
+            ],
+            fr: [
+                { id: 1, title: "1. Les Bases du Texas Hold'em", subtitle: 'Objectif, cartes privées, cartes communes et Blinds.', badge: 'Débutant', iconColor: '#81b64c', q: "Combien de cartes utilise-t-on pour former la meilleure main au Texas Hold'em ?", opts: ['Uniquement mes 2 cartes', 'Les 5 meilleures sur 7', 'Toutes les 7 cartes'], ans: 1 },
+                { id: 2, title: '2. Reconnaître la Main Gagnante', subtitle: 'Comparer Paires, Suites, Couleurs et Brelans.', badge: 'Essentiel', iconColor: '#3c82f6', q: 'Défi : Quelle main gagne ?', opts: ['Main A : Double Paire', 'Main B : Brelan'], ans: 1 },
+                { id: 3, title: '3. Check, Call, Raise & Fold', subtitle: 'Savoir miser, suivre ou abandonner une main faible.', badge: 'Stratégie', iconColor: '#e58f2a', q: 'Vous avez 7♠ 2♦ face à une grosse relance. Meilleur choix ?', opts: ['Se coucher (Fold)', 'Suivre (Call)', 'Tapis (All-in)'], ans: 0 },
+                { id: 4, title: '4. Premier Match Guidé avec le Coach', subtitle: 'Affrontez Léo (400 Elo) avec conseils en direct.', badge: 'Pratique', iconColor: '#81b64c', cta: 'Lancer le Match Guidé →' }
+            ],
+            es: [
+                { id: 1, title: "1. Bases de Texas Hold'em", subtitle: 'Objetivo, cartas privadas, comunitarias y ciegas.', badge: 'Inicial', iconColor: '#81b64c', q: "¿Cuántas cartas forman tu mano final en Texas Hold'em?", opts: ['Solo tus 2 cartas', 'Las 5 mejores de 7', 'Las 7 cartas'], ans: 1 },
+                { id: 2, title: '2. Reconocer Manos Ganadoras', subtitle: 'Compara parejas, escaleras, color y tríos.', badge: 'Esencial', iconColor: '#3c82f6', q: 'Reto: ¿Qué mano gana?', opts: ['Mano A: Doble Pareja', 'Mano B: Trío'], ans: 1 },
+                { id: 3, title: '3. Pasar, Igualar, Subir y Retirarse', subtitle: 'Cuándo apostar, igualar o foldear.', badge: 'Estrategia', iconColor: '#e58f2a', q: 'Tienes 7♠ 2♦ ante una subida fuerte. ¿Mejor jugada?', opts: ['Retirarse (Fold)', 'Igualar (Call)', 'Todo (All-in)'], ans: 0 },
+                { id: 4, title: '4. Partida Guiada con Coach', subtitle: 'Juega contra Leo (400 Elo) con consejos en vivo.', badge: 'Práctica', iconColor: '#81b64c', cta: 'Iniciar Partida Guiada →' }
+            ]
+        };
 
         let activeLessonId = null;
 
         function renderLessons() {
-            const grid = document.getElementById('lessons-grid');
-            grid.innerHTML = LESSONS.map(l => {
+            const list = LESSONS_DATA[currentLang] || LESSONS_DATA.en;
+            document.getElementById('lessons-grid').innerHTML = list.map(l => {
                 const done = userProgress.completedLessons.includes(l.id);
                 const isActive = activeLessonId === l.id;
                 return `
@@ -1315,7 +1375,7 @@
                         <div class="flex-1 min-w-0">
                             <div class="flex items-center justify-between gap-2">
                                 <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-[#302e2b] text-[#bababa]">${l.badge}</span>
-                                ${done ? '<span class="text-xs font-extrabold text-[#81b64c]">Terminé</span>' : ''}
+                                ${done ? `<span class="text-xs font-extrabold text-[#81b64c]">${t().completed}</span>` : ''}
                             </div>
                             <h3 class="font-display font-extrabold text-sm sm:text-base text-white mt-1.5">${l.title}</h3>
                             <p class="text-xs text-[#bababa] mt-0.5">${l.subtitle}</p>
@@ -1325,44 +1385,62 @@
             }).join('');
         }
 
-        function openLesson(id) {
-            playSound('click');
+        function openLesson(id, silent = false) {
+            if (!silent) playSound('click');
             activeLessonId = id;
-            const lesson = LESSONS.find(l => l.id === id);
+            const list = LESSONS_DATA[currentLang] || LESSONS_DATA.en;
+            const lesson = list.find(l => l.id === id);
             renderLessons();
             const stage = document.getElementById('lesson-stage');
             stage.classList.remove('hidden');
+
+            let bodyHtml = '';
+            if (id === 4) {
+                bodyHtml = `
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-[#1e1c1a] p-5 rounded-xl border border-[#81b64c]/40">
+                        <div class="text-sm text-[#bababa]">${lesson.subtitle}</div>
+                        <button onclick="completeLesson(4); userProgress.coachEnabled = true; saveProgress(); startPokerGame('1v1', 'leo');" class="btn-3d btn-green px-6 py-3.5 text-sm shrink-0">${lesson.cta}</button>
+                    </div>`;
+            } else {
+                bodyHtml = `
+                    <div class="bg-[#1e1c1a] p-4 rounded-xl border border-[#3b3936]">
+                        <p class="text-sm font-bold text-white mb-3">${lesson.q}</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                            ${lesson.opts.map((opt, idx) => `<button onclick="answerLessonQuiz(${id}, ${idx === lesson.ans})" class="btn-3d btn-slate py-2.5 text-xs">${opt}</button>`).join('')}
+                        </div>
+                        <div id="quiz-feedback-${id}" class="text-xs font-bold mt-3 hidden"></div>
+                    </div>`;
+            }
+
             stage.innerHTML = `
                 <div class="flex items-center justify-between border-b border-[#3b3936] pb-3">
                     <div>
-                        <div class="text-xs font-extrabold text-[#81b64c] uppercase">Leçon ${lesson.id} sur 4</div>
+                        <div class="text-xs font-extrabold text-[#81b64c] uppercase">${t().lessonOf(lesson.id, 4)}</div>
                         <h2 class="font-display font-black text-xl text-white">${lesson.title}</h2>
                     </div>
                     <button onclick="document.getElementById('lesson-stage').classList.add('hidden'); activeLessonId=null; renderLessons();" class="w-8 h-8 rounded-lg bg-[#302e2b] text-[#bababa] hover:text-white font-bold">✕</button>
                 </div>
-                ${lesson.content}
+                ${bodyHtml}
             `;
-            stage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
 
         function startRecommendedLesson() {
-            const next = LESSONS.find(l => !userProgress.completedLessons.includes(l.id)) || LESSONS[3];
+            const next = LESSONS_DATA.en.find(l => !userProgress.completedLessons.includes(l.id)) || LESSONS_DATA.en[3];
             openLesson(next.id);
         }
 
-        function answerLessonQuiz(lessonId, isCorrect, btnEl) {
+        function answerLessonQuiz(lessonId, isCorrect) {
             const fb = document.getElementById(`quiz-feedback-${lessonId}`);
             fb.classList.remove('hidden');
             if (isCorrect) {
                 playSound('win');
                 fb.className = 'text-xs font-bold mt-3 text-[#81b64c]';
-                fb.innerHTML = 'Bravo ! Bonne réponse. Leçon validée (+25 Elo) ! ' +
-                    (lessonId < 4 ? `<button onclick="openLesson(${lessonId + 1})" class="ml-2 underline text-white">Passer à la leçon ${lessonId + 1} →</button>` : '');
+                fb.textContent = currentLang === 'fr' ? 'Bravo ! +25 Elo.' : currentLang === 'es' ? '¡Bien hecho! +25 Elo.' : 'Nice! +25 Elo.';
                 completeLesson(lessonId);
             } else {
                 playSound('fold');
                 fb.className = 'text-xs font-bold mt-3 text-[#ca3431]';
-                fb.textContent = 'Pas tout à fait ! Relisez l\'indice au-dessus et réessayez.';
+                fb.textContent = currentLang === 'fr' ? 'Réessayez.' : currentLang === 'es' ? 'Inténtalo de nuevo.' : 'Try again.';
             }
         }
 
@@ -1376,81 +1454,29 @@
         }
 
         /* =========================================================
-           7. DONNÉES : BOTS PROGRESSIFS (STYLE CHESS.COM)
+           7. BOTS
            ========================================================= */
         const BOTS = [
-            {
-                id: 'leo',
-                name: 'Léo le Débutant',
-                elo: 400,
-                style: 'Passif & Amical',
-                desc: 'Idéal pour vos premières parties. Il suit souvent et bluffe rarement.',
-                color: '#81b64c',
-                aggression: 0.2,
-                tightness: 0.25,
-                bluffFreq: 0.05,
-                quotes: {
-                    fold: ['Trop cher pour moi !', 'Je passe mon tour.'],
-                    check: ['Parole, voyons la suite.', 'Je check.'],
-                    call: ['Je te suis !', 'Allez, je paye pour voir.'],
-                    raise: ['J\'ai de bonnes cartes !', 'Je tente une relance.']
-                },
-                avatarSvg: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="14" fill="#81b64c"/><circle cx="32" cy="28" r="14" fill="#fde68a"/><rect x="18" y="44" width="28" height="16" rx="8" fill="#262421"/><circle cx="27" cy="26" r="2.5" fill="#1e1c1a"/><circle cx="37" cy="26" r="2.5" fill="#1e1c1a"/><path d="M27 33 Q32 37 37 33" stroke="#1e1c1a" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`
-            },
-            {
-                id: 'chloe',
-                name: 'Chloé la Prudente',
-                elo: 800,
-                style: 'Serrée (Tight)',
-                desc: 'Elle se couche avec les mains faibles, mais quand elle relance, méfiez-vous !',
-                color: '#3c82f6',
-                aggression: 0.45,
-                tightness: 0.6,
-                bluffFreq: 0.1,
-                quotes: {
-                    fold: ['Pas rentable, je couche.', 'Je garde mes jetons.'],
-                    check: ['Parole.', 'Je reste prudente.'],
-                    call: ['Je suis la mise.', 'Intéressant, je paye.'],
-                    raise: ['Cette main mérite une relance.', 'Je monte les enchères.']
-                },
-                avatarSvg: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="14" fill="#3c82f6"/><circle cx="32" cy="28" r="14" fill="#fed7aa"/><path d="M18 26 Q32 10 46 26" fill="#1e1c1a"/><rect x="18" y="44" width="28" height="16" rx="8" fill="#1e3a8a"/><rect x="22" y="24" width="8" height="5" rx="2" fill="#1e1c1a"/><rect x="34" y="24" width="8" height="5" rx="2" fill="#1e1c1a"/><line x1="30" y1="26" x2="34" y2="26" stroke="#1e1c1a" stroke-width="2"/><path d="M28 34 L36 34" stroke="#1e1c1a" stroke-width="2.5" stroke-linecap="round"/></svg>`
-            },
-            {
-                id: 'marc',
-                name: 'Marc le Bluffeur',
-                elo: 1200,
-                style: 'Agressif & Imprévisible',
-                desc: 'Adore mettre la pression et tenter des bluffs. Gardez votre sang-froid !',
-                color: '#e58f2a',
-                aggression: 0.78,
-                tightness: 0.35,
-                bluffFreq: 0.28,
-                quotes: {
-                    fold: ['Bien joué, je m\'incline.', 'Je te laisse celle-là.'],
-                    check: ['Je check… pour l\'instant.', 'À toi de jouer.'],
-                    call: ['Tu ne me fais pas peur !', 'Je paye !'],
-                    raise: ['On fait monter la pression !', 'Voyons si tu oses suivre !']
-                },
-                avatarSvg: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="14" fill="#e58f2a"/><circle cx="32" cy="28" r="14" fill="#fdba74"/><rect x="18" y="44" width="28" height="16" rx="8" fill="#7c2d12"/><polygon points="22,22 31,26 22,27" fill="#1e1c1a"/><polygon points="42,22 33,26 42,27" fill="#1e1c1a"/><path d="M26 35 Q32 32 38 35" stroke="#1e1c1a" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`
-            },
-            {
-                id: 'viktor',
-                name: 'Maître Viktor',
-                elo: 1600,
-                style: 'Pro Équilibré',
-                desc: 'Calcule la valeur de ses mains, varie son jeu et punit les erreurs.',
-                color: '#ca3431',
-                aggression: 0.65,
-                tightness: 0.55,
-                bluffFreq: 0.16,
-                quotes: {
-                    fold: ['Décision mathématique : Fold.', 'Je passe.'],
-                    check: ['Check.', 'Voyons la carte suivante.'],
-                    call: ['La cote du pot est bonne.', 'Je suis.'],
-                    raise: ['Relance calibrée.', 'Voyons ce que tu as vraiment.']
-                },
-                avatarSvg: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="14" fill="#ca3431"/><circle cx="32" cy="28" r="14" fill="#e5e7eb"/><rect x="16" y="44" width="32" height="16" rx="8" fill="#18181b"/><polygon points="28,44 32,54 36,44" fill="#ca3431"/><circle cx="27" cy="27" r="2.5" fill="#18181b"/><circle cx="37" cy="27" r="2.5" fill="#18181b"/><path d="M27 34 L37 34" stroke="#18181b" stroke-width="2.5" stroke-linecap="round"/></svg>`
-            }
+            { id: 'leo', name: 'Leo', elo: 400, color: '#81b64c', aggression: 0.2, tightness: 0.25, bluffFreq: 0.05,
+              i18n: { en: ['Leo the Rookie', 'Passive & Friendly', 'Great for first games. Calls often and rarely bluffs.'],
+                      fr: ['Léo le Débutant', 'Passif & Amical', 'Idéal pour débuter. Suit souvent et bluffe rarement.'],
+                      es: ['Leo el Novato', 'Pasivo y Amable', 'Ideal para empezar. Iguala mucho y farolea poco.'] },
+              avatarSvg: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="14" fill="#81b64c"/><circle cx="32" cy="28" r="14" fill="#fde68a"/><rect x="18" y="44" width="28" height="16" rx="8" fill="#262421"/><circle cx="27" cy="26" r="2.5" fill="#1e1c1a"/><circle cx="37" cy="26" r="2.5" fill="#1e1c1a"/><path d="M27 33 Q32 37 37 33" stroke="#1e1c1a" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>` },
+            { id: 'chloe', name: 'Chloe', elo: 800, color: '#3c82f6', aggression: 0.45, tightness: 0.6, bluffFreq: 0.1,
+              i18n: { en: ['Chloe the Cautious', 'Tight', 'Folds weak hands, raises when she has it.'],
+                      fr: ['Chloé la Prudente', 'Serrée (Tight)', 'Se couche avec des mains faibles, relance fort.'],
+                      es: ['Chloe la Prudente', 'Cerrada (Tight)', 'Foldea manos débiles y sube con fuerza.'] },
+              avatarSvg: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="14" fill="#3c82f6"/><circle cx="32" cy="28" r="14" fill="#fed7aa"/><path d="M18 26 Q32 10 46 26" fill="#1e1c1a"/><rect x="18" y="44" width="28" height="16" rx="8" fill="#1e3a8a"/><circle cx="27" cy="26" r="2.5" fill="#1e1c1a"/><circle cx="37" cy="26" r="2.5" fill="#1e1c1a"/><path d="M28 34 L36 34" stroke="#1e1c1a" stroke-width="2.5" stroke-linecap="round"/></svg>` },
+            { id: 'marc', name: 'Marc', elo: 1200, color: '#e58f2a', aggression: 0.78, tightness: 0.35, bluffFreq: 0.28,
+              i18n: { en: ['Marc the Bluffer', 'Aggressive & Wild', 'Applies heavy pressure and bluffs often.'],
+                      fr: ['Marc le Bluffeur', 'Agressif & Imprévisible', 'Met la pression et tente des bluffs.'],
+                      es: ['Marc el Farolero', 'Agresivo e Impredecible', 'Presiona mucho y busca faroles.'] },
+              avatarSvg: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="14" fill="#e58f2a"/><circle cx="32" cy="28" r="14" fill="#fdba74"/><rect x="18" y="44" width="28" height="16" rx="8" fill="#7c2d12"/><circle cx="27" cy="26" r="2.5" fill="#1e1c1a"/><circle cx="37" cy="26" r="2.5" fill="#1e1c1a"/><path d="M26 35 Q32 32 38 35" stroke="#1e1c1a" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>` },
+            { id: 'viktor', name: 'Viktor', elo: 1600, color: '#ca3431', aggression: 0.65, tightness: 0.55, bluffFreq: 0.16,
+              i18n: { en: ['Master Viktor', 'Balanced Pro', 'Calculates pot odds and punishes mistakes.'],
+                      fr: ['Maître Viktor', 'Pro Équilibré', 'Calcule les cotes et punit les erreurs.'],
+                      es: ['Maestro Viktor', 'Pro Equilibrado', 'Calcula odds y castiga errores.'] },
+              avatarSvg: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="14" fill="#ca3431"/><circle cx="32" cy="28" r="14" fill="#e5e7eb"/><rect x="16" y="44" width="32" height="16" rx="8" fill="#18181b"/><circle cx="27" cy="27" r="2.5" fill="#18181b"/><circle cx="37" cy="27" r="2.5" fill="#18181b"/><path d="M27 34 L37 34" stroke="#18181b" stroke-width="2.5" stroke-linecap="round"/></svg>` }
         ];
 
         let selectedGameMode = '1v1';
@@ -1465,37 +1491,29 @@
         }
 
         function renderBotsGrid() {
-            const grid = document.getElementById('bots-grid');
-            grid.innerHTML = BOTS.map(bot => {
+            document.getElementById('bots-grid').innerHTML = BOTS.map(bot => {
                 const beaten = userProgress.defeatedBots.includes(bot.id);
+                const [name, style, desc] = bot.i18n[currentLang] || bot.i18n.en;
                 return `
                     <div class="bg-[#262421] rounded-2xl p-5 border-2 border-[#3b3936] hover:border-[#81b64c] transition-all flex flex-col justify-between gap-4">
                         <div class="flex items-start gap-4">
-                            <div class="w-16 h-16 rounded-xl overflow-hidden shrink-0 shadow-lg border-2 border-[#3b3936]">
-                                ${bot.avatarSvg}
-                            </div>
+                            <div class="w-16 h-16 rounded-xl overflow-hidden shrink-0 shadow-lg border-2 border-[#3b3936]">${bot.avatarSvg}</div>
                             <div class="flex-1 min-w-0">
                                 <div class="flex items-center justify-between gap-2">
-                                    <h3 class="font-display font-black text-base text-white truncate">${bot.name}</h3>
+                                    <h3 class="font-display font-black text-base text-white truncate">${name}</h3>
                                     <span class="px-2 py-0.5 rounded bg-[#302e2b] text-xs font-black text-[#e58f2a] shrink-0">${bot.elo} Elo</span>
                                 </div>
-                                <div class="text-xs font-bold mt-0.5" style="color:${bot.color}">${bot.style}</div>
-                                <p class="text-xs text-[#bababa] mt-1.5 leading-relaxed">${bot.desc}</p>
+                                <div class="text-xs font-bold mt-0.5" style="color:${bot.color}">${style}</div>
+                                <p class="text-xs text-[#bababa] mt-1.5 leading-relaxed">${desc}</p>
                             </div>
                         </div>
                         <div class="flex items-center justify-between pt-2 border-t border-[#302e2b]">
-                            <span class="text-xs font-bold ${beaten ? 'text-[#81b64c]' : 'text-[#8b8987]'}">
-                                ${beaten ? '★ Vaincu !' : 'Non battu'}
-                            </span>
-                            <button onclick="startPokerGame('1v1', '${bot.id}')" class="btn-3d btn-green px-5 py-2 text-xs">
-                                Affronter
-                            </button>
+                            <span class="text-xs font-bold ${beaten ? 'text-[#81b64c]' : 'text-[#8b8987]'}">${beaten ? t().beaten : t().notBeaten}</span>
+                            <button onclick="startPokerGame('1v1', '${bot.id}')" class="btn-3d btn-green px-5 py-2 text-xs">${t().challenge}</button>
                         </div>
-                    </div>
-                `;
+                    </div>`;
             }).join('');
 
-            // Avatars pour la bannière 4 joueurs
             document.getElementById('four-player-avatars').innerHTML = BOTS.slice(0, 3).map(b =>
                 `<div class="w-12 h-12 rounded-xl overflow-hidden border-2 border-[#262421] shadow">${b.avatarSvg}</div>`
             ).join('');
@@ -1507,13 +1525,11 @@
         }
 
         /* =========================================================
-           8. NAVIGATION ENTRE VUES
+           8. NAVIGATION & MODALES
            ========================================================= */
         function switchView(viewName) {
             playSound('click');
-            ['academy', 'bots', 'hands', 'game'].forEach(v => {
-                document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName);
-            });
+            ['academy', 'bots', 'hands', 'game'].forEach(v => document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName));
             ['academy', 'bots', 'hands'].forEach(v => {
                 const nav = document.getElementById(`nav-${v}`);
                 if (nav) nav.classList.toggle('active', v === viewName);
@@ -1522,58 +1538,22 @@
             if (viewName === 'bots') renderBotsGrid();
         }
 
-        function openHandsModal() {
-            playSound('click');
-            document.getElementById('hands-modal').classList.remove('hidden');
-        }
-        function closeHandsModal() {
-            document.getElementById('hands-modal').classList.add('hidden');
-        }
-        function confirmExitGame() {
-            playSound('click');
-            document.getElementById('exit-modal').classList.remove('hidden');
-        }
-        function closeExitModal() {
-            document.getElementById('exit-modal').classList.add('hidden');
-        }
-        function forceExitGame() {
-            closeExitModal();
-            gameSessionId++; // Annule les timers de bots en cours
-            switchView('bots');
-        }
-        function closeGameOverModal() {
-            document.getElementById('gameover-modal').classList.add('hidden');
-        }
+        function openHandsModal() { playSound('click'); document.getElementById('hands-modal').classList.remove('hidden'); }
+        function closeHandsModal() { document.getElementById('hands-modal').classList.add('hidden'); }
+        function confirmExitGame() { playSound('click'); document.getElementById('exit-modal').classList.remove('hidden'); }
+        function closeExitModal() { document.getElementById('exit-modal').classList.add('hidden'); }
+        function forceExitGame() { closeExitModal(); gameSessionId++; switchView('bots'); }
+        function closeGameOverModal() { document.getElementById('gameover-modal').classList.add('hidden'); }
 
         /* =========================================================
-           9. MOTEUR DE JEU TEXAS HOLD'EM COMPLET
+           9. MOTEUR DE JEU
            ========================================================= */
-        const SMALL_BLIND = 10;
-        const BIG_BLIND = 20;
-        const STARTING_CHIPS = 1000;
-
-        let gameSessionId = 0;
-        let game = null;
+        const SMALL_BLIND = 10, BIG_BLIND = 20, STARTING_CHIPS = 1000;
+        let gameSessionId = 0, game = null;
 
         function startPokerGame(mode, botId) {
             gameSessionId++;
-            const players = [
-                {
-                    id: 'human',
-                    name: 'Vous',
-                    isHuman: true,
-                    chips: STARTING_CHIPS,
-                    hand: [],
-                    currentBet: 0,
-                    totalBetInHand: 0,
-                    folded: false,
-                    allIn: false,
-                    hasActedThisRound: false,
-                    lastAction: '',
-                    quote: ''
-                }
-            ];
-
+            const players = [{ id: 'human', name: t().you, isHuman: true, chips: STARTING_CHIPS, hand: [], currentBet: 0, totalBetInHand: 0, folded: false, allIn: false, hasActedThisRound: false, lastAction: '', quote: '' }];
             if (mode === '1v1') {
                 const bot = BOTS.find(b => b.id === botId) || BOTS[0];
                 players.push(createBotPlayer(bot));
@@ -1581,54 +1561,17 @@
                 BOTS.slice(0, 3).forEach(bot => players.push(createBotPlayer(bot)));
             }
 
-            game = {
-                mode,
-                primaryBotId: botId,
-                players,
-                deck: [],
-                communityCards: [],
-                pot: 0,
-                currentBet: 0,
-                minRaise: BIG_BLIND,
-                dealerIndex: 0,
-                turnIndex: 0,
-                stage: 'preflop', // preflop, flop, turn, river, showdown
-                handNumber: 0,
-                handOver: false,
-                winningCardIds: [],
-                coachActive: userProgress.coachEnabled
-            };
-
-            document.getElementById('game-header-title').textContent =
-                mode === '1v1' ? `Duel vs ${players[1].name}` : 'Table Complète (4 Joueurs)';
-
+            game = { mode, primaryBotId: botId, players, deck: [], communityCards: [], pot: 0, currentBet: 0, minRaise: BIG_BLIND, dealerIndex: 0, turnIndex: 0, stage: 'preflop', handNumber: 0, handOver: false, winningCardIds: [], coachActive: userProgress.coachEnabled };
+            document.getElementById('game-header-title').textContent = mode === '1v1' ? t().duelVs(players[1].name) : t().fullTable;
             updateCoachVisibilityUI();
             switchView('game');
             startNewHand();
         }
 
-        function rematchGame() {
-            closeGameOverModal();
-            startPokerGame(game.mode, game.primaryBotId);
-        }
+        function rematchGame() { closeGameOverModal(); startPokerGame(game.mode, game.primaryBotId); }
 
         function createBotPlayer(bot) {
-            return {
-                id: bot.id,
-                name: bot.name,
-                elo: bot.elo,
-                botData: bot,
-                isHuman: false,
-                chips: STARTING_CHIPS,
-                hand: [],
-                currentBet: 0,
-                totalBetInHand: 0,
-                folded: false,
-                allIn: false,
-                hasActedThisRound: false,
-                lastAction: '',
-                quote: ''
-            };
+            return { id: bot.id, name: bot.name, elo: bot.elo, botData: bot, isHuman: false, chips: STARTING_CHIPS, hand: [], currentBet: 0, totalBetInHand: 0, folded: false, allIn: false, hasActedThisRound: false, lastAction: '', quote: '' };
         }
 
         function toggleGameCoach() {
@@ -1643,12 +1586,10 @@
 
         function updateCoachVisibilityUI() {
             const btn = document.getElementById('game-coach-btn');
-            const panel = document.getElementById('coach-panel');
-            const evalBar = document.getElementById('eval-bar-container');
-            btn.textContent = game.coachActive ? 'Coach: ON' : 'Coach: OFF';
+            btn.textContent = game.coachActive ? t().coachOn : t().coachOff;
             btn.className = `btn-3d ${game.coachActive ? 'btn-green' : 'btn-slate'} px-3 py-1.5 text-xs`;
-            panel.classList.toggle('hidden', !game.coachActive);
-            evalBar.classList.toggle('hidden', !game.coachActive);
+            document.getElementById('coach-panel').classList.toggle('hidden', !game.coachActive);
+            document.getElementById('eval-bar-container').classList.toggle('hidden', !game.coachActive);
         }
 
         function addLog(text, highlightColor = '') {
@@ -1662,581 +1603,283 @@
 
         function startNewHand() {
             if (!game) return;
-
-            // Vérifier si la partie est terminée (joueur ou tous les bots à 0 jetons)
             const human = game.players[0];
             const aliveBots = game.players.filter(p => !p.isHuman && p.chips > 0);
-            if (human.chips <= 0) {
-                showGameOver(false);
-                return;
-            }
-            if (aliveBots.length === 0) {
-                showGameOver(true);
-                return;
-            }
+            if (human.chips <= 0) { showGameOver(false); return; }
+            if (aliveBots.length === 0) { showGameOver(true); return; }
 
-            // Retirer les bots éliminés en mode 4 joueurs
             game.players = game.players.filter(p => p.chips > 0);
             game.handNumber++;
             game.deck = createDeck();
             game.communityCards = [];
-            game.pot = 0;
-            game.currentBet = 0;
-            game.minRaise = BIG_BLIND;
-            game.stage = 'preflop';
-            game.handOver = false;
-            game.winningCardIds = [];
-
-            // Rotation du bouton Dealer
+            game.pot = 0; game.currentBet = 0; game.minRaise = BIG_BLIND;
+            game.stage = 'preflop'; game.handOver = false; game.winningCardIds = [];
             game.dealerIndex = (game.dealerIndex + 1) % game.players.length;
 
-            // Reset des joueurs & distribution de 2 cartes
             game.players.forEach(p => {
                 p.hand = [game.deck.pop(), game.deck.pop()];
-                p.currentBet = 0;
-                p.totalBetInHand = 0;
-                p.folded = false;
-                p.allIn = false;
-                p.hasActedThisRound = false;
-                p.lastAction = '';
-                p.quote = '';
+                p.currentBet = 0; p.totalBetInHand = 0; p.folded = false; p.allIn = false; p.hasActedThisRound = false; p.lastAction = ''; p.quote = '';
             });
 
             document.getElementById('action-log').innerHTML = '';
             document.getElementById('round-result-banner').classList.add('hidden');
-            document.getElementById('game-header-meta').textContent = `Blinds ${SMALL_BLIND} / ${BIG_BLIND} • Manche #${game.handNumber}`;
+            document.getElementById('game-header-meta').textContent = t().blindsHand(SMALL_BLIND, BIG_BLIND, game.handNumber);
 
-            // Placement des Blinds (en Heads-Up, le Dealer est Small Blind)
             const n = game.players.length;
             const sbIndex = n === 2 ? game.dealerIndex : (game.dealerIndex + 1) % n;
             const bbIndex = (sbIndex + 1) % n;
-
-            postBlind(game.players[sbIndex], SMALL_BLIND, 'Petite Blind');
-            postBlind(game.players[bbIndex], BIG_BLIND, 'Grosse Blind');
+            postBlind(game.players[sbIndex], SMALL_BLIND, t().smallBlind);
+            postBlind(game.players[bbIndex], BIG_BLIND, t().bigBlind);
             game.currentBet = Math.max(game.players[sbIndex].currentBet, game.players[bbIndex].currentBet);
-
-            // Premier joueur à parler pré-flop : à gauche de la Grosse Blind
             game.turnIndex = (bbIndex + 1) % n;
 
             playSound('card');
-            addLog(`<strong class="text-white">--- Manche #${game.handNumber} ---</strong>`, 'bg-[#302e2b] text-white');
-            addLog(`${game.players[sbIndex].name} pose la Petite Blind (${SMALL_BLIND})`);
-            addLog(`${game.players[bbIndex].name} pose la Grosse Blind (${BIG_BLIND})`);
-
             renderGameTable();
             proceedTurn();
         }
 
         function postBlind(player, amount, label) {
             const actual = Math.min(player.chips, amount);
-            player.chips -= actual;
-            player.currentBet += actual;
-            player.totalBetInHand += actual;
-            game.pot += actual;
+            player.chips -= actual; player.currentBet += actual; player.totalBetInHand += actual; game.pot += actual;
             if (player.chips === 0) player.allIn = true;
             player.lastAction = `${label} ${actual}`;
         }
 
         function proceedTurn() {
             if (!game || game.handOver) return;
-
-            // Vérifier si un seul joueur non couché reste
             const inHand = game.players.filter(p => !p.folded);
-            if (inHand.length === 1) {
-                awardPotWithoutShowdown(inHand[0]);
-                return;
-            }
-
-            // Vérifier si le tour d'enchères est terminé
+            if (inHand.length === 1) { awardPotWithoutShowdown(inHand[0]); return; }
             const canAct = inHand.filter(p => !p.allIn);
-            const roundComplete = canAct.every(p => p.hasActedThisRound && p.currentBet === game.currentBet);
-
-            if (roundComplete || (canAct.length <= 1 && canAct.every(p => p.currentBet === game.currentBet))) {
-                advanceStage();
-                return;
+            if (canAct.every(p => p.hasActedThisRound && p.currentBet === game.currentBet) || (canAct.length <= 1 && canAct.every(p => p.currentBet === game.currentBet))) {
+                advanceStage(); return;
             }
-
-            // S'assurer que turnIndex pointe sur un joueur actif
             let guard = 0;
             while ((game.players[game.turnIndex].folded || game.players[game.turnIndex].allIn) && guard < 10) {
-                game.turnIndex = (game.turnIndex + 1) % game.players.length;
-                guard++;
+                game.turnIndex = (game.turnIndex + 1) % game.players.length; guard++;
             }
-
             const currentPlayer = game.players[game.turnIndex];
             renderGameTable();
             updateCoachAdvice();
-
             if (!currentPlayer.isHuman) {
-                const sessionSnap = gameSessionId;
-                setTimeout(() => {
-                    if (sessionSnap === gameSessionId && !game.handOver) {
-                        executeBotTurn(currentPlayer);
-                    }
-                }, 750);
+                const snap = gameSessionId;
+                setTimeout(() => { if (snap === gameSessionId && !game.handOver) executeBotTurn(currentPlayer); }, 700);
             }
         }
 
         function advanceStage() {
-            // Reset des mises du tour
-            game.players.forEach(p => {
-                p.currentBet = 0;
-                p.hasActedThisRound = false;
-                if (!p.folded && !p.allIn) p.lastAction = '';
-            });
-            game.currentBet = 0;
-            game.minRaise = BIG_BLIND;
+            game.players.forEach(p => { p.currentBet = 0; p.hasActedThisRound = false; if (!p.folded && !p.allIn) p.lastAction = ''; });
+            game.currentBet = 0; game.minRaise = BIG_BLIND;
+            if (game.stage === 'preflop') { game.stage = 'flop'; game.communityCards.push(game.deck.pop(), game.deck.pop(), game.deck.pop()); playSound('card'); }
+            else if (game.stage === 'flop') { game.stage = 'turn'; game.communityCards.push(game.deck.pop()); playSound('card'); }
+            else if (game.stage === 'turn') { game.stage = 'river'; game.communityCards.push(game.deck.pop()); playSound('card'); }
+            else { resolveShowdown(); return; }
 
-            if (game.stage === 'preflop') {
-                game.stage = 'flop';
-                game.communityCards.push(game.deck.pop(), game.deck.pop(), game.deck.pop());
-                playSound('card');
-                addLog(`<strong class="text-[#81b64c]">FLOP révélé !</strong>`, 'bg-[#262421] text-[#81b64c]');
-            } else if (game.stage === 'flop') {
-                game.stage = 'turn';
-                game.communityCards.push(game.deck.pop());
-                playSound('card');
-                addLog(`<strong class="text-[#81b64c]">TURN révélé !</strong>`, 'bg-[#262421] text-[#81b64c]');
-            } else if (game.stage === 'turn') {
-                game.stage = 'river';
-                game.communityCards.push(game.deck.pop());
-                playSound('card');
-                addLog(`<strong class="text-[#81b64c]">RIVER révélée !</strong>`, 'bg-[#262421] text-[#81b64c]');
-            } else {
-                resolveShowdown();
-                return;
-            }
-
-            // Premier à parler post-flop : à gauche du Dealer
             game.turnIndex = (game.dealerIndex + 1) % game.players.length;
-
-            // Si moins de 2 joueurs peuvent encore miser (ex: tapis), dérouler automatiquement
             const activeNotAllIn = game.players.filter(p => !p.folded && !p.allIn);
-            renderGameTable();
-            updateCoachAdvice();
-
+            renderGameTable(); updateCoachAdvice();
             if (activeNotAllIn.length < 2) {
-                const sessionSnap = gameSessionId;
-                setTimeout(() => {
-                    if (sessionSnap === gameSessionId && !game.handOver) {
-                        advanceStage();
-                    }
-                }, 850);
-            } else {
-                proceedTurn();
-            }
+                const snap = gameSessionId;
+                setTimeout(() => { if (snap === gameSessionId && !game.handOver) advanceStage(); }, 800);
+            } else proceedTurn();
         }
 
         function applyAction(player, action, raiseTarget = 0) {
             if (game.handOver) return;
-
-            if (action === 'fold') {
-                player.folded = true;
-                player.hasActedThisRound = true;
-                player.lastAction = 'Couché';
-                playSound('fold');
-                addLog(`${player.name} se couche.`);
-            } else if (action === 'check') {
-                player.hasActedThisRound = true;
-                player.lastAction = 'Parole';
-                playSound('check');
-                addLog(`${player.name} fait parole (Check).`);
-            } else if (action === 'call') {
+            if (action === 'fold') { player.folded = true; player.hasActedThisRound = true; player.lastAction = t().fold; playSound('fold'); addLog(`${player.name} (${t().fold})`); }
+            else if (action === 'check') { player.hasActedThisRound = true; player.lastAction = t().check; playSound('check'); addLog(`${player.name} (${t().check})`); }
+            else if (action === 'call') {
                 const toCall = Math.min(player.chips, game.currentBet - player.currentBet);
-                player.chips -= toCall;
-                player.currentBet += toCall;
-                player.totalBetInHand += toCall;
-                game.pot += toCall;
-                player.hasActedThisRound = true;
-                if (player.chips === 0) {
-                    player.allIn = true;
-                    player.lastAction = `Tapis (${player.currentBet})`;
-                } else {
-                    player.lastAction = `Suit ${toCall}`;
-                }
-                playSound('chip');
-                addLog(`${player.name} suit (${toCall}).`);
+                player.chips -= toCall; player.currentBet += toCall; player.totalBetInHand += toCall; game.pot += toCall; player.hasActedThisRound = true;
+                if (player.chips === 0) player.allIn = true;
+                player.lastAction = player.allIn ? `${t().allIn} (${player.currentBet})` : `${t().call} ${toCall}`;
+                playSound('chip'); addLog(`${player.name} (${t().call} ${toCall})`);
             } else if (action === 'raise') {
-                const maxTotal = player.currentBet + player.chips;
-                const target = Math.min(maxTotal, Math.max(raiseTarget, game.currentBet + game.minRaise));
+                const target = Math.min(player.currentBet + player.chips, Math.max(raiseTarget, game.currentBet + game.minRaise));
                 const added = Math.min(player.chips, target - player.currentBet);
-                player.chips -= added;
-                player.currentBet += added;
-                player.totalBetInHand += added;
-                game.pot += added;
-
+                player.chips -= added; player.currentBet += added; player.totalBetInHand += added; game.pot += added;
                 if (player.currentBet > game.currentBet) {
                     game.minRaise = Math.max(game.minRaise, player.currentBet - game.currentBet);
                     game.currentBet = player.currentBet;
-                    // Les autres joueurs doivent pouvoir réagir à la relance
-                    game.players.forEach(p => {
-                        if (p.id !== player.id && !p.folded && !p.allIn) {
-                            p.hasActedThisRound = false;
-                        }
-                    });
+                    game.players.forEach(p => { if (p.id !== player.id && !p.folded && !p.allIn) p.hasActedThisRound = false; });
                 }
-
                 player.hasActedThisRound = true;
-                if (player.chips === 0) {
-                    player.allIn = true;
-                    player.lastAction = `TAPIS (${player.currentBet})`;
-                    addLog(`<strong class="text-[#f3a13f]">${player.name} fait TAPIS (${player.currentBet}) !</strong>`);
-                } else {
-                    player.lastAction = `Relance à ${player.currentBet}`;
-                    addLog(`<strong class="text-white">${player.name} relance à ${player.currentBet}.</strong>`);
-                }
-                playSound('chip');
+                if (player.chips === 0) player.allIn = true;
+                player.lastAction = player.allIn ? `${t().allIn} (${player.currentBet})` : `${t().raise} ${player.currentBet}`;
+                playSound('chip'); addLog(`<strong class="text-white">${player.name} (${player.lastAction})</strong>`);
             }
-
-            // Passer au joueur suivant
             game.turnIndex = (game.turnIndex + 1) % game.players.length;
             proceedTurn();
         }
 
         function humanAction(action) {
-            if (!game || game.handOver) return;
+            if (!game || game.handOver || game.players[game.turnIndex].id !== 'human') return;
             const human = game.players[0];
-            if (game.players[game.turnIndex].id !== 'human') return;
-
             const toCall = game.currentBet - human.currentBet;
-            if (action === 'call') {
-                applyAction(human, toCall === 0 ? 'check' : 'call');
-            } else if (action === 'fold') {
-                applyAction(human, 'fold');
-            } else if (action === 'raise') {
-                const sliderVal = Number(document.getElementById('raise-slider').value);
-                applyAction(human, 'raise', sliderVal);
-            }
+            if (action === 'call') applyAction(human, toCall === 0 ? 'check' : 'call');
+            else if (action === 'fold') applyAction(human, 'fold');
+            else if (action === 'raise') applyAction(human, 'raise', Number(document.getElementById('raise-slider').value));
         }
 
-        /* =========================================================
-           10. INTELLIGENCE ARTIFICIELLE DES BOTS
-           ========================================================= */
         function executeBotTurn(bot) {
             const strength = estimateHandStrength(bot.hand, game.communityCards);
             const toCall = game.currentBet - bot.currentBet;
             const bData = bot.botData;
-            const potOdds = toCall > 0 ? (toCall / (game.pot + toCall)) * 100 : 0;
-
-            // Petit facteur aléatoire pour rendre le jeu vivant
-            const noise = (Math.random() - 0.5) * 18;
-            const effectiveStrength = strength + noise;
+            const effectiveStrength = strength + (Math.random() - 0.5) * 18;
             const isBluffing = Math.random() < bData.bluffFreq && toCall <= game.pot * 0.6;
-
-            let action = 'check';
-            let raiseTo = 0;
+            let action = 'check', raiseTo = 0;
 
             if (toCall === 0) {
-                // Personne n'a misé
                 if (effectiveStrength > (72 - bData.aggression * 20) || isBluffing) {
-                    const betSize = Math.max(BIG_BLIND, Math.round((game.pot * (0.4 + bData.aggression * 0.4)) / 10) * 10);
                     action = 'raise';
-                    raiseTo = Math.min(bot.chips + bot.currentBet, game.currentBet + betSize);
-                } else {
-                    action = 'check';
+                    raiseTo = Math.min(bot.chips + bot.currentBet, game.currentBet + Math.max(BIG_BLIND, Math.round((game.pot * (0.4 + bData.aggression * 0.4)) / 10) * 10));
                 }
             } else {
-                // Il faut payer pour suivre
-                const foldThreshold = 30 + bData.tightness * 22 + (potOdds * 0.45);
-                if (effectiveStrength < foldThreshold && !isBluffing) {
-                    action = 'fold';
-                } else if ((effectiveStrength > 76 - bData.aggression * 14 || isBluffing) && bot.chips > toCall + BIG_BLIND) {
-                    const raiseAmt = Math.max(game.minRaise, Math.round((game.pot * 0.5) / 10) * 10);
+                const foldThreshold = 30 + bData.tightness * 22 + ((toCall / (game.pot + toCall)) * 45);
+                if (effectiveStrength < foldThreshold && !isBluffing) action = 'fold';
+                else if ((effectiveStrength > 76 - bData.aggression * 14 || isBluffing) && bot.chips > toCall + BIG_BLIND) {
                     action = 'raise';
-                    raiseTo = Math.min(bot.chips + bot.currentBet, game.currentBet + raiseAmt);
-                } else {
-                    action = 'call';
-                }
+                    raiseTo = Math.min(bot.chips + bot.currentBet, game.currentBet + Math.max(game.minRaise, Math.round((game.pot * 0.5) / 10) * 10));
+                } else action = 'call';
             }
-
-            // Phrase du bot
-            const quotes = bData.quotes[action] || [];
-            if (quotes.length > 0 && Math.random() < 0.7) {
-                bot.quote = quotes[Math.floor(Math.random() * quotes.length)];
-            } else {
-                bot.quote = '';
-            }
-
             applyAction(bot, action, raiseTo);
         }
 
-        /* =========================================================
-           11. RÉSOLUTION DE MANCHE (SHOWDOWN & VICTOIRE)
-           ========================================================= */
         function awardPotWithoutShowdown(winner) {
-            game.handOver = true;
-            winner.chips += game.pot;
-            const potWon = game.pot;
-            game.pot = 0;
-
-            const isHumanWin = winner.isHuman;
-            if (isHumanWin) playSound('win');
-
-            showRoundBanner(
-                isHumanWin ? `Vous remportez ${potWon} jetons !` : `${winner.name} remporte ${potWon} jetons`,
-                'Tous les autres joueurs se sont couchés.'
-            );
-            addLog(`<strong class="text-[#81b64c]">${winner.name} gagne ${potWon} jetons (adversaires couchés).</strong>`);
+            game.handOver = true; winner.chips += game.pot; const potWon = game.pot; game.pot = 0;
+            if (winner.isHuman) playSound('win');
+            showRoundBanner(winner.isHuman ? `You win ${potWon}!` : `${winner.name} wins ${potWon}`, 'Opponents folded.');
             renderGameTable();
         }
 
         function resolveShowdown() {
-            game.stage = 'showdown';
-            game.handOver = true;
-
-            const contenders = game.players.filter(p => !p.folded);
-            const results = contenders.map(p => ({
-                player: p,
-                eval: evaluateBestHand([...p.hand, ...game.communityCards])
-            }));
-
+            game.stage = 'showdown'; game.handOver = true;
+            const results = game.players.filter(p => !p.folded).map(p => ({ player: p, eval: evaluateBestHand([...p.hand, ...game.communityCards]) }));
             results.sort((a, b) => b.eval.score - a.eval.score);
-            const bestScore = results[0].eval.score;
-            const winners = results.filter(r => r.eval.score === bestScore);
-
+            const winners = results.filter(r => r.eval.score === results[0].eval.score);
             const share = Math.floor(game.pot / winners.length);
-            const remainder = game.pot - share * winners.length;
-            winners.forEach((w, idx) => {
-                w.player.chips += share + (idx === 0 ? remainder : 0);
-            });
-
+            const rem = game.pot - share * winners.length;
+            winners.forEach((w, i) => w.player.chips += share + (i === 0 ? rem : 0));
             game.winningCardIds = winners[0].eval.bestCards.map(c => c.id);
-            const potWon = game.pot;
-            game.pot = 0;
-
-            const humanWon = winners.some(w => w.player.isHuman);
-            if (humanWon) playSound('win');
-
-            const title = winners.length > 1
-                ? `Égalité ! Pot partagé (${share} chacun)`
-                : (humanWon ? `Vous remportez ${potWon} jetons !` : `${winners[0].player.name} remporte ${potWon} jetons`);
-
-            const desc = `Main gagnante : ${winners[0].eval.nameFr}`;
-            showRoundBanner(title, desc);
-            addLog(`<strong class="text-[#f3a13f]">ABATTAGE : ${title} (${winners[0].eval.nameFr})</strong>`);
+            const potWon = game.pot; game.pot = 0;
+            if (winners.some(w => w.player.isHuman)) playSound('win');
+            showRoundBanner(winners.length > 1 ? `Split pot (${share})` : (winners[0].player.isHuman ? `You win ${potWon}!` : `${winners[0].player.name} wins ${potWon}`), winners[0].eval.nameFr);
             renderGameTable();
         }
 
         function showRoundBanner(title, desc) {
-            const banner = document.getElementById('round-result-banner');
             document.getElementById('round-result-title').textContent = title;
             document.getElementById('round-result-desc').textContent = desc;
-            banner.classList.remove('hidden');
-
-            const human = game.players[0];
-            const aliveBots = game.players.filter(p => !p.isHuman && p.chips > 0);
-            const btn = document.getElementById('btn-next-hand');
-            if (human.chips <= 0 || aliveBots.length === 0) {
-                btn.textContent = 'Voir le résultat final →';
-            } else {
-                btn.textContent = 'Manche suivante →';
-            }
+            document.getElementById('round-result-banner').classList.remove('hidden');
+            const human = game.players[0], aliveBots = game.players.filter(p => !p.isHuman && p.chips > 0);
+            document.getElementById('btn-next-hand').textContent = (human.chips <= 0 || aliveBots.length === 0) ? t().seeFinalResult : t().nextHand;
         }
 
         function showGameOver(playerWon) {
             const modal = document.getElementById('gameover-modal');
-            const iconBox = document.getElementById('gameover-icon');
-            const title = document.getElementById('gameover-title');
-            const desc = document.getElementById('gameover-desc');
-            const eloBadge = document.getElementById('gameover-elo-badge');
-
+            const title = document.getElementById('gameover-title'), desc = document.getElementById('gameover-desc'), badge = document.getElementById('gameover-elo-badge');
             if (playerWon) {
                 playSound('win');
-                iconBox.className = 'w-16 h-16 mx-auto rounded-2xl bg-[#81b64c] flex items-center justify-center text-white';
-                iconBox.innerHTML = `<svg class="w-9 h-9" viewBox="0 0 24 24" fill="currentColor"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2z"/></svg>`;
-                title.textContent = 'Victoire de la Table !';
-                desc.textContent = 'Excellent jeu ! Vous avez remporté tous les jetons adverses.';
-
-                let eloGain = game.mode === '4p' ? 80 : 50;
-                if (game.primaryBotId && !userProgress.defeatedBots.includes(game.primaryBotId)) {
-                    userProgress.defeatedBots.push(game.primaryBotId);
-                }
-                userProgress.elo += eloGain;
-                saveProgress();
-                eloBadge.textContent = `+${eloGain} Elo (Total : ${userProgress.elo})`;
-                eloBadge.className = 'inline-block px-4 py-1.5 rounded-full bg-[#302e2b] text-[#81b64c] font-black text-sm';
+                const gain = game.mode === '4p' ? 80 : 50;
+                if (game.primaryBotId && !userProgress.defeatedBots.includes(game.primaryBotId)) userProgress.defeatedBots.push(game.primaryBotId);
+                userProgress.elo += gain; saveProgress();
+                title.textContent = t().gameover.winTitle; desc.textContent = t().gameover.winDesc; badge.textContent = t().gameover.eloGain(gain, userProgress.elo);
             } else {
                 playSound('fold');
-                iconBox.className = 'w-16 h-16 mx-auto rounded-2xl bg-[#ca3431] flex items-center justify-center text-white';
-                iconBox.innerHTML = `<svg class="w-9 h-9" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>`;
-                title.textContent = 'Tapis épuisé !';
-                desc.textContent = 'Ne vous découragez pas : au poker, chaque défaite permet de progresser.';
-                eloBadge.textContent = 'Astuce : Activez le Coach pour analyser vos coups';
-                eloBadge.className = 'inline-block px-4 py-1.5 rounded-full bg-[#302e2b] text-[#e58f2a] font-bold text-xs';
+                title.textContent = t().gameover.loseTitle; desc.textContent = t().gameover.loseDesc; badge.textContent = t().gameover.loseTip;
             }
-
             modal.classList.remove('hidden');
         }
 
-        /* =========================================================
-           12. CONSEILLER EN DIRECT (COACH POKER.ACAD)
-           ========================================================= */
         function updateCoachAdvice() {
             if (!game) return;
             const human = game.players[0];
             const strength = human.folded ? 0 : estimateHandStrength(human.hand, game.communityCards);
-
-            // Mise à jour de la barre d'évaluation (Style Chess.com)
             const fill = document.getElementById('eval-bar-fill');
-            const label = document.getElementById('eval-bar-label');
-            fill.style.height = `${strength}%`;
-            fill.style.width = `${strength}%`;
+            fill.style.height = `${strength}%`; fill.style.width = `${strength}%`;
             fill.style.backgroundColor = strength >= 68 ? '#81b64c' : (strength >= 42 ? '#e58f2a' : '#ca3431');
-            label.textContent = `${strength}%`;
-
+            document.getElementById('eval-bar-label').textContent = `${strength}%`;
             if (!game.coachActive) return;
 
-            const recEl = document.getElementById('coach-recommendation');
-            const expEl = document.getElementById('coach-explanation');
-
-            if (human.folded) {
-                recEl.textContent = 'Vous êtes couché';
-                expEl.textContent = 'Observez la façon dont les ordinateurs jouent cette fin de manche pour repérer leurs habitudes.';
-                return;
-            }
-
+            const recEl = document.getElementById('coach-recommendation'), expEl = document.getElementById('coach-explanation'), c = t().coach;
+            if (human.folded) { recEl.textContent = c.foldedTitle; expEl.textContent = c.foldedDesc; return; }
             const evalRes = evaluateBestHand([...human.hand, ...game.communityCards]);
-            const toCall = game.currentBet - human.currentBet;
-
-            if (strength >= 75) {
-                recEl.textContent = 'Conseil : Relancer (Main forte !)';
-                expEl.textContent = `Vous avez une très bonne main (${evalRes.nameFr}). Faites grossir le pot en relançant pour rentabiliser vos cartes.`;
-            } else if (strength >= 48) {
-                recEl.textContent = toCall === 0 ? 'Conseil : Parole ou Petite Mise' : 'Conseil : Suivre (Call)';
-                expEl.textContent = `Main correcte (${evalRes.nameFr}). ${toCall === 0 ? 'Profitez de la carte gratuite ou misez légèrement.' : 'La mise reste raisonnable pour voir la suite.'}`;
-            } else {
-                recEl.textContent = toCall === 0 ? 'Conseil : Parole (Gratuit)' : 'Conseil : Prudence / Se coucher';
-                expEl.textContent = `Votre main est faible pour l'instant (${evalRes.nameFr}). ${toCall === 0 ? 'Faites parole gratuitement pour espérer toucher au tour suivant.' : 'Inutile de risquer beaucoup de jetons sans combinaison.'}`;
-            }
+            const free = (game.currentBet - human.currentBet) === 0;
+            if (strength >= 75) { recEl.textContent = c.strongTitle; expEl.textContent = c.strongDesc(evalRes.nameFr); }
+            else if (strength >= 48) { recEl.textContent = free ? c.midCheckTitle : c.midCallTitle; expEl.textContent = c.midDesc(evalRes.nameFr, free); }
+            else { recEl.textContent = free ? c.weakCheckTitle : c.weakFoldTitle; expEl.textContent = c.weakDesc(evalRes.nameFr, free); }
         }
-
-        /* =========================================================
-           13. RENDU DE LA TABLE & DES CONTRÔLES
-           ========================================================= */
-        const STAGE_LABELS = {
-            preflop: 'PRÉ-FLOP',
-            flop: 'FLOP',
-            turn: 'TURN',
-            river: 'RIVER',
-            showdown: 'ABATTAGE'
-        };
 
         function renderGameTable() {
             if (!game) return;
-
-            // Pot & Étape
             document.getElementById('table-pot').textContent = game.pot;
-            document.getElementById('table-stage-badge').textContent = STAGE_LABELS[game.stage] || '';
-            document.getElementById('log-stage-label').textContent = STAGE_LABELS[game.stage] || '';
+            const stageTxt = t().stages[game.stage] || '';
+            document.getElementById('table-stage-badge').textContent = stageTxt;
+            document.getElementById('log-stage-label').textContent = stageTxt;
 
-            // Cartes communes
-            const commDiv = document.getElementById('community-cards');
             let commHtml = '';
             for (let i = 0; i < 5; i++) {
-                if (game.communityCards[i]) {
-                    const c = game.communityCards[i];
-                    const hl = game.winningCardIds.includes(c.id);
-                    commHtml += renderCardHTML(c, 'md', hl, false);
-                } else {
-                    commHtml += renderEmptySlotHTML();
-                }
+                const c = game.communityCards[i];
+                commHtml += c ? renderCardHTML(c, 'md', game.winningCardIds.includes(c.id)) : renderEmptySlotHTML();
             }
-            commDiv.innerHTML = commHtml;
+            document.getElementById('community-cards').innerHTML = commHtml;
 
-            // Adversaires (Bots)
-            const oppRow = document.getElementById('opponents-row');
             const bots = game.players.filter(p => !p.isHuman);
-            oppRow.innerHTML = bots.map(bot => {
+            document.getElementById('opponents-row').innerHTML = bots.map(bot => {
                 const idx = game.players.findIndex(p => p.id === bot.id);
                 const isTurn = !game.handOver && game.turnIndex === idx;
                 const isDealer = game.dealerIndex === idx;
                 const showCards = game.stage === 'showdown' && !bot.folded;
-
+                const botName = (bot.botData.i18n[currentLang] || bot.botData.i18n.en)[0].split(' ')[0];
                 return `
                     <div class="relative flex flex-col items-center gap-1.5 ${bot.folded ? 'opacity-50' : ''}">
-                        ${bot.quote ? `<div class="speech-bubble px-2.5 py-1 text-[11px] mb-0.5 max-w-[170px] text-center">${bot.quote}</div>` : ''}
                         <div class="flex items-center gap-2.5 bg-[#262421]/95 px-3 py-2 rounded-2xl border-2 ${isTurn ? 'border-[#81b64c] active-turn-ring' : 'border-[#3b3936]'} shadow-lg">
-                            <div class="relative w-11 h-11 rounded-xl overflow-hidden shrink-0 border border-[#4b4845]">
-                                ${bot.botData.avatarSvg}
-                            </div>
+                            <div class="relative w-11 h-11 rounded-xl overflow-hidden shrink-0 border border-[#4b4845]">${bot.botData.avatarSvg}</div>
                             <div class="min-w-[85px]">
                                 <div class="flex items-center gap-1.5">
-                                    <span class="font-display font-extrabold text-xs text-white truncate max-w-[95px]">${bot.name.split(' ')[0]}</span>
+                                    <span class="font-display font-extrabold text-xs text-white truncate max-w-[95px]">${botName}</span>
                                     ${isDealer ? '<span class="w-4 h-4 rounded-full bg-white text-[#1e1c1a] font-black text-[9px] flex items-center justify-center">D</span>' : ''}
                                 </div>
                                 <div class="text-xs font-black text-[#f3a13f]">${bot.chips}</div>
                                 ${bot.lastAction ? `<div class="text-[10px] font-bold text-[#81b64c] truncate">${bot.lastAction}</div>` : ''}
                             </div>
-                            <div class="flex gap-1">
-                                ${bot.hand.map(c => renderCardHTML(showCards ? c : null, 'sm', showCards && game.winningCardIds.includes(c.id))).join('')}
-                            </div>
+                            <div class="flex gap-1">${bot.hand.map(c => renderCardHTML(showCards ? c : null, 'sm', showCards && game.winningCardIds.includes(c.id))).join('')}</div>
                         </div>
-                        ${bot.currentBet > 0 ? `<div class="px-2.5 py-0.5 rounded-full bg-[#1e1c1a] border border-[#e58f2a] text-[10px] font-black text-white">Mise : ${bot.currentBet}</div>` : ''}
-                    </div>
-                `;
+                    </div>`;
             }).join('');
 
-            // Joueur Humain
             const human = game.players[0];
             const isHumanTurn = !game.handOver && game.players[game.turnIndex]?.id === 'human';
             const seatBox = document.getElementById('player-seat-box');
             seatBox.classList.toggle('active-turn-ring', isHumanTurn);
             seatBox.classList.toggle('border-[#81b64c]', isHumanTurn);
             seatBox.classList.toggle('opacity-60', human.folded);
-
-            document.getElementById('player-cards').innerHTML = human.hand.map(c =>
-                renderCardHTML(c, 'lg', game.winningCardIds.includes(c.id))
-            ).join('');
+            document.getElementById('player-name-label').textContent = t().you;
+            document.getElementById('player-cards').innerHTML = human.hand.map(c => renderCardHTML(c, 'lg', game.winningCardIds.includes(c.id))).join('');
             document.getElementById('player-chips').textContent = human.chips;
             document.getElementById('player-dealer-btn').classList.toggle('hidden', game.dealerIndex !== 0);
-
-            const evalRes = evaluateBestHand([...human.hand, ...game.communityCards]);
-            document.getElementById('player-hand-name').textContent = human.folded ? 'Couché' : evalRes.nameFr;
+            document.getElementById('player-hand-name').textContent = human.folded ? t().folded : evaluateBestHand([...human.hand, ...game.communityCards]).nameFr;
 
             const betBadge = document.getElementById('player-bet-badge');
-            if (human.currentBet > 0) {
-                betBadge.classList.remove('hidden');
-                betBadge.classList.add('flex');
-                document.getElementById('player-current-bet').textContent = human.currentBet;
-            } else {
-                betBadge.classList.add('hidden');
-                betBadge.classList.remove('flex');
-            }
+            if (human.currentBet > 0) { betBadge.classList.remove('hidden'); betBadge.classList.add('flex'); document.getElementById('player-current-bet').textContent = human.currentBet; }
+            else { betBadge.classList.add('hidden'); betBadge.classList.remove('flex'); }
 
-            // Boutons d'action
             renderControls(human, isHumanTurn);
         }
 
         function renderControls(human, isHumanTurn) {
-            const btnFold = document.getElementById('btn-fold');
-            const btnCall = document.getElementById('btn-call');
-            const btnRaise = document.getElementById('btn-raise');
-            const slider = document.getElementById('raise-slider');
-
+            const btnFold = document.getElementById('btn-fold'), btnCall = document.getElementById('btn-call'), btnRaise = document.getElementById('btn-raise'), slider = document.getElementById('raise-slider');
             const disabled = !isHumanTurn || game.handOver || human.folded || human.allIn;
-            btnFold.disabled = disabled;
-            btnCall.disabled = disabled;
-
+            btnFold.disabled = disabled; btnCall.disabled = disabled;
             const toCall = Math.min(human.chips, game.currentBet - human.currentBet);
-            if (toCall === 0) {
-                document.getElementById('btn-call-label').textContent = 'Parole';
-                document.getElementById('btn-call-sub').textContent = 'Check';
-            } else {
-                document.getElementById('btn-call-label').textContent = toCall === human.chips ? 'Tapis' : 'Suivre';
-                document.getElementById('btn-call-sub').textContent = `${toCall}`;
-            }
+            if (toCall === 0) { document.getElementById('btn-call-label').textContent = t().check; document.getElementById('btn-call-sub').textContent = 'Check'; }
+            else { document.getElementById('btn-call-label').textContent = toCall === human.chips ? t().allIn : t().call; document.getElementById('btn-call-sub').textContent = `${toCall}`; }
 
             const maxRaise = human.currentBet + human.chips;
             const minRaiseTarget = Math.min(maxRaise, game.currentBet + game.minRaise);
             const canRaise = !disabled && human.chips > toCall;
-
-            btnRaise.disabled = !canRaise;
-            slider.disabled = !canRaise;
-            slider.min = minRaiseTarget;
-            slider.max = maxRaise;
-            slider.value = minRaiseTarget;
-
-            document.getElementById('btn-raise-label').textContent = game.currentBet === 0 ? 'Miser' : 'Relancer';
+            btnRaise.disabled = !canRaise; slider.disabled = !canRaise;
+            slider.min = minRaiseTarget; slider.max = maxRaise; slider.value = minRaiseTarget;
+            document.getElementById('btn-raise-label').textContent = game.currentBet === 0 ? t().betAction : t().raise;
             updateRaiseDisplay(minRaiseTarget);
         }
 
@@ -2249,29 +1892,19 @@
             if (!game) return;
             const slider = document.getElementById('raise-slider');
             if (slider.disabled) return;
-            const min = Number(slider.min);
-            const max = Number(slider.max);
+            const min = Number(slider.min), max = Number(slider.max);
             let target = min;
-            if (type === 'min') target = min;
-            else if (type === 'half') target = Math.round((game.currentBet + game.pot * 0.5) / 10) * 10;
+            if (type === 'half') target = Math.round((game.currentBet + game.pot * 0.5) / 10) * 10;
             else if (type === 'pot') target = Math.round((game.currentBet + game.pot) / 10) * 10;
             else if (type === 'allin') target = max;
-
             target = Math.max(min, Math.min(max, target));
-            slider.value = target;
-            updateRaiseDisplay(target);
-            playSound('click');
+            slider.value = target; updateRaiseDisplay(target); playSound('click');
         }
 
-        /* =========================================================
-           14. INITIALISATION AU CHARGEMENT
-           ========================================================= */
         window.addEventListener('DOMContentLoaded', () => {
             loadProgress();
-            renderHandRankings();
-            renderLessons();
-            renderBotsGrid();
+            setLanguage(currentLang);
         });
     </script>
 </body>
-</html> 
+</html>
